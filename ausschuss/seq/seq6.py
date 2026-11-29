@@ -179,7 +179,12 @@ def build(ctx, F):
     # shoulder at the ruins, then on her face (the music turns her theme to minor here: "ruin_reveal")
     A.event(hw - 4, "ruin_reveal")
     h.face(hw - 6, "surprised")
+    # she comes to a standstill (the walk leaves her frozen mid-stride otherwise), still holding Funke
+    h.pose(hw + 8, "stand")
+    h.pose(hw + 8, {"upper_arm_L": (35, 0, 6), "upper_arm_R": (35, 0, 6), "forearm_L": (80, 0, -25),
+                    "forearm_R": (80, 0, -25)})
     h.pose(hw + 4, {"head": (0, 0, 0), "spine": (-4, 0, 0)})
+    h.pose(hw + 8, {"head": (0, 0, 0), "spine": (-4, 0, 0)})
     tface = hw + 66  # cut to her face
     h.pose(tface + 6, {"head": (0, 0, 0), "spine": (-4, 0, 0)})
     h.pose(tface + 44, {"head": (14, 0, 0), "spine": (8, 0, 0)})  # the head sinks
