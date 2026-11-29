@@ -562,18 +562,21 @@ def build(ctx, F):
     e.pose(th, {"body": (15, 0, 0)})  # crouch for the jump
     A.arc(e.rig, th + 2, th + 18, below, cpos + V((0, 0, 0.05)), height=2.4)  # up and in over the wall
     A.event(th + 18, "heavy_land")
-    e.bone_scale(th + 16, "body", (1, 1, 1))
-    e.bone_scale(th + 20, "body", (1.3, 1.3, 0.42))
+    # he folds up like an accordion to fit in (cartoon squash of the whole robot)
+    e.rig.scale = (1, 1, 1)
+    e.rig.keyframe_insert("scale", frame=th + 17)
+    e.rig.scale = (1.2, 1.2, 0.62)
+    e.rig.keyframe_insert("scale", frame=th + 20)
+    e.rig.scale = (1.15, 1.15, 0.66)
+    e.rig.keyframe_insert("scale", frame=th + 23)
     e.pose(th + 20, "tangled")
-    # reaches up and pulls the lid down on himself - it lands on his hat
+    # reaches up and pulls the lid down on himself
     e.pose(th + 24, {"arm_L": (175, 0, -10), "fore_L": (10, 0, 0)})
     e.pose(th + 30, {"arm_L": (120, 0, -10), "fore_L": (40, 0, 0)}, interp="LINEAR")
     c_door.keyframe_insert("rotation_euler", frame=th + 25)
     c_door.rotation_euler.x = 0
     c_door.keyframe_insert("rotation_euler", frame=th + 30)
     A.event(th + 30, "cage_slam")
-    e.bone_scale(th + 29, "head", (1, 1, 1))
-    e.bone_scale(th + 31, "head", (1.25, 1.25, 0.55))  # hat squashed flat
     h.face(th + 8, "surprised")  # Hedda watches him lock himself up
     for d in ctx.decal_funke:
         A.hide(d, ttr + 30, True)
@@ -614,8 +617,8 @@ def build(ctx, F):
     B.shot(ctx, 5, "S5_c6_uprising", tE + 22, [(t_jam + 20, Hd(-3.5, -8.5, 2.2), Hd(4.0, -1.5, 1.2)),
                                                  (tsc + 20, Hd(-3.0, -8.0, 2.4), Hd(4.0, -1.5, 1.4))], lens=26)
     B.shot(ctx, 5, "S5_c6b_selfstamp", ttr + 8, [(ttr + 8, Hd(1.6, -5.4, 2.0), epos + V((0, 0, 1.6)))], lens=35)
-    B.shot(ctx, 5, "S5_c6c_cage", ttr + 62, [(ttr + 62, Hd(belt_x(7.0, t_jam) - 1.6, -4.6, 1.9), cpos + V((0, 0, 1.0)))],
-           lens=32)
+    B.shot(ctx, 5, "S5_c6c_cage", ttr + 62, [(ttr + 62, cpos + V((-2.2, -4.0, 2.8)), cpos + V((0, 0, 0.9)))],
+           lens=28)
     # ------------------------------------------------------------------ 5.7 escape
     tx = tsc + 26
     h.hold_place(tx - 1)
@@ -686,6 +689,9 @@ def build(ctx, F):
     END = min(ho + C.sec(1.5), to + C.sec(4.4))
     B.set_end(ctx, 5, END)
     ctx.carry_ranges.append((h, tsc + 8, END))
+    A.set_interp(e.rig, "scale", th + 23, "CONSTANT")  # unfolded again for whatever comes after this sequence
+    e.rig.scale = (1, 1, 1)
+    e.rig.keyframe_insert("scale", frame=END + 1)
     B.shot(ctx, 5, "S5_c8_out", to, [(to, Dd(-2, -6, 1.4), hole + V((0, 0, 1.2))), (END, Dd(-4, -9, 1.5), Dd(-12, -14, 1.0))],
            lens=24)
 
