@@ -1,7 +1,10 @@
 """Build the whole film 'AUSSCHUSS' into one .blend.
 
 Usage:
-    blender -b -P build.py -- [--out ausschuss.blend] [--only 1,2] [--final]
+    blender -b -P build.py -- [--out ausschuss.blend] [--only 1,2] [--final] [--quick]
+
+--quick: for checking stills in a few minutes - no coat simulation, sound and events left as they are,
+written to ausschuss_quick.blend (unless --out is given); the real file is not touched.
 
 Scenes S1..S6 share one global timeline (frame numbers are absolute). Scene FILM
 strings them together in the sequencer (plus the soundtrack if present).
@@ -261,6 +264,9 @@ def main():
     out = os.path.join(HERE, "ausschuss.blend")
     only = None
     final = "--final" in args
+    quick = "--quick" in args
+    if quick:
+        out = os.path.join(HERE, "ausschuss_quick.blend")
     if "--out" in args:
         out = args[args.index("--out") + 1]
     if "--only" in args:
@@ -328,8 +334,9 @@ def main():
     clear_foreground(ctx)  # last, on the final layout: earlier passes still move things
     check_glides()
     import cloth
-    bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)  # the cloth cache lives next to the saved file
-    cloth.apply(ctx, total_end)
+    if not quick:
+        bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)  # the cloth cache lives next to the saved file
+        cloth.apply(ctx, total_end)
     print("life pass", round(time.time() - t0, 1))
     # FILM scene with sequencer
     film = bpy.data.scenes.new("FILM")
@@ -345,12 +352,13 @@ def main():
         st.frame_final_end = s["f1"] + 1
     # events for the sound pipeline - and the soundtrack made from them right away, so the strip below has
     # this build's length (made afterwards, the strip kept the previous length and cut the sound short)
-    with open(os.path.join(HERE, "sound", "events.json"), "w") as fh:
-        json.dump({"fps": C.FPS, "end": total_end, "bounds": ctx.bounds, "events": A.EVENTS}, fh, indent=0)
     import subprocess
-    r = subprocess.run(["python3", os.path.join(HERE, "sound", "make_sound.py")], cwd=HERE)
-    if r.returncode:
-        print("WARNING: make_sound.py failed - run it by hand and rebuild for a matching soundtrack strip")
+    if not quick:
+        with open(os.path.join(HERE, "sound", "events.json"), "w") as fh:
+            json.dump({"fps": C.FPS, "end": total_end, "bounds": ctx.bounds, "events": A.EVENTS}, fh, indent=0)
+        r = subprocess.run(["python3", os.path.join(HERE, "sound", "make_sound.py")], cwd=HERE)
+        if r.returncode:
+            print("WARNING: make_sound.py failed - run it by hand and rebuild for a matching soundtrack strip")
     snd = os.path.join(HERE, "sound", "soundtrack.wav")
     if not os.path.exists(snd):
         snd = os.path.join(HERE, "sound", "soundtrack.ogg")
@@ -372,7 +380,8 @@ def main():
     print("saved", out, "frames", total_end, round(time.time() - t0, 1))
     # the coat caches: bind the details and bake in a fresh session on the saved file (baked in here
     # they did not end up on disk)
-    import subprocess
+    if quick:
+        return
     subprocess.run([bpy.app.binary_path, "-b", out, "--python", os.path.join(HERE, "tools", "bake_cloth.py")],
                    check=True)
     print("cloth baked to disk", round(time.time() - t0, 1))
