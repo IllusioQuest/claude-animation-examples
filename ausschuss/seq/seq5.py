@@ -538,19 +538,40 @@ def build(ctx, F):
     for d in ctx.decal_erf:
         A.hide(d, ttr + 21, False)
     e.glow(ttr + 21, 0.5, "iris", "CONSTANT")
-    e.glow(ttr + 30, 3.0, "iris", "CONSTANT")
-    e.glow(ttr + 34, 0.5, "iris", "CONSTANT")
-    # topples into Funke's (empty, open) cage – door slams
+    # he has stamped himself OBSOLETE - and his own rules apply: he looks down at the stamp, the verdict
+    # buzzes, he salutes, rolls to the empty cage, hops in and pulls the door shut behind himself
     c_root, c_door, _ = cages["funke"]
-    cpos = A.world_matrix_at(c_root, ttr + 40).translation
-    A.arc(e.rig, ttr + 28, ttr + 42, e.pos_at(ttr + 28), cpos + V((0, 0, 0.05)), height=2.6)  # sails over Hedda
-    e.bone_scale(ttr + 40, "body", (1, 1, 1))
-    e.bone_scale(ttr + 44, "body", (1.3, 1.3, 0.42))
-    e.pose(ttr + 44, "tangled")
-    c_door.keyframe_insert("rotation_euler", frame=ttr + 44)
+    e.pose(ttr + 26, {"body": (28, 0, 0), "head": (35, 0, 0)})  # looks down at the stamp on his chest
+    A.event(ttr + 32, "verdict_buzz")
+    e.glow(ttr + 32, 12.0, "iris", "CONSTANT")
+    e.glow(ttr + 36, 0.5, "iris", "CONSTANT")
+    e.glow(ttr + 40, 12.0, "iris", "CONSTANT")
+    e.glow(ttr + 52, 3.0, "iris", "CONSTANT")
+    e.pose(ttr + 42, {"body": (0, 0, 0), "head": (0, 0, 0)})
+    e.pose(ttr + 46, {"arm_L": (165, 0, -25), "fore_L": (110, 0, 0), "hand_L": (0, 0, 0)})  # salute
+    e.pose(ttr + 56, {"arm_L": (165, 0, -25), "fore_L": (110, 0, 0), "hand_L": (0, 0, 0)})
+    e.pose(ttr + 62, {"arm_L": (20, 0, -10), "fore_L": (20, 0, 0), "hand_L": (0, 0, 0)})
+    e.hold_place(ttr + 60)
+    cpos = A.world_matrix_at(c_root, ttr + 100).translation
+    front = c_root.matrix_world.to_3x3() @ V((0, -1.0, 0))  # the door is in the cage's front face
+    front.z = 0
+    below = V((cpos.x, cpos.y, 0)) + front.normalized() * 1.2
+    tr_end = e.roll(ttr + 62, [e.pos_at(ttr + 60), below], speed=3.0, lean=8)
+    th = tr_end + 4
+    e.place(th, None, math.degrees(A.yaw_towards(V((cpos.x, cpos.y, 0)) - below)))
+    A.arc(e.rig, th + 2, th + 16, below, cpos + V((0, 0, 0.05)), height=1.0)  # the same hop as over the belt
+    A.event(th + 16, "heavy_land")
+    e.bone_scale(th + 14, "body", (1, 1, 1))
+    e.bone_scale(th + 18, "body", (1.3, 1.3, 0.42))
+    e.pose(th + 18, "tangled")
+    # reaches back out and pulls the door to
+    e.pose(th + 24, {"arm_L": (90, 0, -60), "fore_L": (30, 0, 0)})
+    e.pose(th + 30, {"arm_L": (60, 0, 10), "fore_L": (60, 0, 0)}, interp="LINEAR")
+    c_door.keyframe_insert("rotation_euler", frame=th + 25)
     c_door.rotation_euler.z = 0
-    c_door.keyframe_insert("rotation_euler", frame=ttr + 48)
-    A.event(ttr + 48, "cage_slam")
+    c_door.keyframe_insert("rotation_euler", frame=th + 30)
+    A.event(th + 30, "cage_slam")
+    h.face(th + 8, "surprised")  # Hedda watches him lock himself up
     for d in ctx.decal_funke:
         A.hide(d, ttr + 30, True)
     # Funke hops down to Hedda; she scoops him up
@@ -560,7 +581,7 @@ def build(ctx, F):
     A.arc(f.rig, tf, tf + 16, f.pos_at(tf), f_by_h, height=1.1)
     A.event(tf + 16, "land_spring")
     f.pose(tf + 16, "happy")
-    tsc = ttr + 52
+    tsc = th + 40  # (they watch him lock himself up first)
     h.pose(tsc - 6, "bend_down")
     f.place(tsc, f_by_h, None)
     hm = A.world_matrix_at(h.rig, tsc + 8, "chest")
@@ -590,7 +611,7 @@ def build(ctx, F):
     B.shot(ctx, 5, "S5_c6_uprising", tE + 22, [(t_jam + 20, Hd(-3.5, -8.5, 2.2), Hd(4.0, -1.5, 1.2)),
                                                  (tsc + 20, Hd(-3.0, -8.0, 2.4), Hd(4.0, -1.5, 1.4))], lens=26)
     B.shot(ctx, 5, "S5_c6b_selfstamp", ttr + 8, [(ttr + 8, Hd(1.6, -5.4, 2.0), epos + V((0, 0, 1.6)))], lens=35)
-    B.shot(ctx, 5, "S5_c6c_cage", ttr + 30, [(ttr + 30, Hd(belt_x(9.2, t_jam) - 1.0, -3.6, 1.6), cpos + V((0, 0, 0.7)))],
+    B.shot(ctx, 5, "S5_c6c_cage", ttr + 62, [(ttr + 62, Hd(belt_x(9.2, t_jam) - 1.0, -3.6, 1.6), cpos + V((0, 0, 0.7)))],
            lens=32)
     # ------------------------------------------------------------------ 5.7 escape
     tx = tsc + 26
@@ -661,6 +682,7 @@ def build(ctx, F):
         fr += 16
     END = min(ho + C.sec(1.5), to + C.sec(4.4))
     B.set_end(ctx, 5, END)
+    ctx.carry_ranges.append((h, tsc + 8, END))
     B.shot(ctx, 5, "S5_c8_out", to, [(to, Dd(-2, -6, 1.4), hole + V((0, 0, 1.2))), (END, Dd(-4, -9, 1.5), Dd(-12, -14, 1.0))],
            lens=24)
 

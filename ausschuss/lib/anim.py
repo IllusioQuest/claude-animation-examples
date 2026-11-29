@@ -111,6 +111,25 @@ def carry_spot(actor, f):
     return mw.translation + fwd * 0.24 + Vector((0, 0, -0.42))
 
 
+CRADLE = {"upper_arm_L": (35, 0, 6), "upper_arm_R": (35, 0, 6), "forearm_L": (80, 0, -25), "forearm_R": (80, 0, -25),
+          "hand_L": (0, 0, 0), "hand_R": (0, 0, 0)}
+
+
+def carry_arms(actor, f0, f1, step=6):
+    """While she carries the robot (f0..f1) her arms hold him: every arm key in the range (walk/run swing,
+    gestures) is replaced by the cradle, so he never floats in front of a swinging or hanging arm."""
+    act = actor.rig.animation_data.action
+    names = [f'pose.bones["{b}"]' for b in CRADLE]
+    for fc in act.fcurves:
+        if any(fc.data_path.startswith(n) for n in names):
+            for kp in reversed(list(fc.keyframe_points)):
+                if f0 <= kp.co.x <= f1:
+                    fc.keyframe_points.remove(kp)
+            fc.update()
+    for fr in list(range(f0, f1, step)) + [f1]:
+        actor.pose(fr, CRADLE)
+
+
 def ease(t, kind="inout"):
     t = max(0.0, min(1.0, t))
     if kind == "in":

@@ -210,7 +210,7 @@ def build(ctx, F):
     A.key(ctx.funke_light.data, "energy", F, 1.0)
     mw = A.world_matrix_at(h.rig, F, "chest")
     peek = mw @ V((0.02, 0.02, -0.17))
-    f.place(F, h.pos_at(F) + V((0.07, -0.15, 0.8)), h.yaw_at(F))
+    f.place(F, A.carry_spot(h, F), h.yaw_at(F))  # curled up in her arms, peeking out
     con_f = A.attach_to(f.rig, h.rig, F, bone="chest", name="in_coat")
     tout = max(T(17.5), hw + 86)
     for i, fr in enumerate(range(T(6), tout - 50, 30)):
@@ -221,6 +221,7 @@ def build(ctx, F):
     A.look(f, tout - 40, radio_pos, extra={"lid": (-95, 0, 0), "body": (40, 0, 0)})
     # ------------------------------------------------------------------ Funke goes for the radio
     A.detach(f.rig, con_f, tout)
+    ctx.carry_ranges.append((h, F, tout - 2))
     f.pose(tout, "stand")
     f.pose(tout, {"lid": (-95, 0, 0)})
     fpos0 = f.pos_at(tout)

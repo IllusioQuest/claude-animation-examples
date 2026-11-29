@@ -282,6 +282,7 @@ def build(ctx, F):
     e.pose(tn, "net_up", interp="LINEAR")
     A.event(tn - 4, "whoosh")
     A.detach(f.rig, con1, tn + 2)
+    ctx.carry_ranges.append((h, tgrab + 6, tn - 4))
     ring = e.net_ring(tn + 10)
     A.arc(f.rig, tn + 2, tn + 10, A.world_matrix_at(f.rig, tn + 2).translation, ring - V((0, 0, 0.45)), height=0.6,
           spin=(2 * math.pi, 0, 0))

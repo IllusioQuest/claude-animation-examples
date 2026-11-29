@@ -273,6 +273,7 @@ def main():
     ctx.final = final
     ctx.seq = {}
     ctx.ground_skip = []  # (rig name, f0, f1): seated on something, feet may hang
+    ctx.carry_ranges = []  # (actor, f0, f1): she carries Funke, arms cradle him (applied after all sequences)
     ctx.lib = C.collection("Lib")
     base.collection.children.link(ctx.lib)
     P.mats()
@@ -322,6 +323,8 @@ def main():
     handheld_pass(ctx)
     import life
     life.apply(ctx, total_end)
+    for actor, c0, c1 in ctx.carry_ranges:  # after every sequence: nothing later re-keys the arms
+        A.carry_arms(actor, c0, c1)
     clear_foreground(ctx)  # last, on the final layout: earlier passes still move things
     check_glides()
     import cloth
