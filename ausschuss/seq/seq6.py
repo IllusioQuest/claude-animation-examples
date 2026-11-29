@@ -197,6 +197,7 @@ def build(ctx, F):
     tset = tface + 104
     h.pose(tset, "bend_down")
     A.detach(f.rig, con, tset + 6)
+    ctx.carry_ranges.append((h, F, tset - 4))
     fpos = HL(1.6, -3.1)
     A.arc(f.rig, tset + 7, tset + 16, f.pos_at(tset + 6), fpos, height=0.25)
     f.place(tset + 16, fpos, h.yaw_at(tset))
