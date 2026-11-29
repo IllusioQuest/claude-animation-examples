@@ -101,14 +101,17 @@ def auto_hold(id_data, path, idxs, f, gap, lead):
         fc.keyframe_points.insert(f - lead, fc.evaluate(f - lead))
 
 
-def carry_spot(actor, f):
-    """Where a small robot sits when carried in front of the chest (feet clear of the coat)."""
+def carry_spot(actor, f, robot=None):
+    """Where a small robot's origin goes when she carries him: his seat (the head of his body bone) rests on
+    her hands in the cradle pose (CRADLE). In the chest bone's space (y along the spine, z forward) the
+    cradled hands sit at (0, 0.08, 0.48), measured on the built rig; the seat goes just above them and a
+    little back towards her, so the forearms pass under him instead of through him."""
     mw = world_matrix_at(actor.rig, f, "chest")
-    yaw = math.radians(actor.yaw_at(f))
-    fwd = Vector((math.sin(yaw), -math.cos(yaw), 0))
-    # offsets in world terms (the chest bone's own axes point along the spine: a local offset put him up
-    # behind her head)
-    return mw.translation + fwd * 0.24 + Vector((0, 0, -0.42))
+    seat = mw @ Vector((0, 0.13, 0.40))
+    lift = 0.2
+    if robot is not None:
+        lift = (world_matrix_at(robot.rig, f, "body").translation - world_matrix_at(robot.rig, f).translation).z
+    return seat - Vector((0, 0, lift))
 
 
 CRADLE = {"upper_arm_L": (35, 0, 6), "upper_arm_R": (35, 0, 6), "forearm_L": (80, 0, -25), "forearm_R": (80, 0, -25),

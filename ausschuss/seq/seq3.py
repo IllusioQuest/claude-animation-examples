@@ -203,22 +203,21 @@ def build(ctx, F):
     # Funke hidden in the coat, peeking out
     f.cut(F, (0, 0, 0), 0)
     f.pose(F, "stand")
-    f.pose(F, "curl")
-    f.pose(F, {"lid": (-95, 0, 0), "head": (-30, 0, 0), "body": (40, 0, 0)})
+    f.pose(F, {"lid": (-95, 0, 0), "head": (-30, 0, 0), "body": (5, 0, 0)})
     f.glow(F, 4.0, "iris")
     f.glow(F, 2.0, "bulb")
     A.key(ctx.funke_light.data, "energy", F, 1.0)
     mw = A.world_matrix_at(h.rig, F, "chest")
     peek = mw @ V((0.02, 0.02, -0.17))
-    f.place(F, A.carry_spot(h, F), h.yaw_at(F))  # curled up in her arms, peeking out
+    f.place(F, A.carry_spot(h, F, f), h.yaw_at(F))  # curled up in her arms, peeking out
     con_f = A.attach_to(f.rig, h.rig, F, bone="chest", name="in_coat")
     tout = max(T(17.5), hw + 86)
     for i, fr in enumerate(range(T(6), tout - 50, 30)):
         A.look(f, fr, Wv(rnd.uniform(-6, 6), rnd.uniform(-4, 6), 1.0), pitch=-10,
-               extra={"lid": (-95, 0, 0), "body": (40, 0, 0)})
+               extra={"lid": (-95, 0, 0), "body": (5, 0, 0)})
     f.blink(T(8))
     f.blink(tout - 60)
-    A.look(f, tout - 40, radio_pos, extra={"lid": (-95, 0, 0), "body": (40, 0, 0)})
+    A.look(f, tout - 40, radio_pos, extra={"lid": (-95, 0, 0), "body": (5, 0, 0)})
     # ------------------------------------------------------------------ Funke goes for the radio
     A.detach(f.rig, con_f, tout)
     ctx.carry_ranges.append((h, F, tout - 2))

@@ -50,7 +50,7 @@ def build(ctx, F):
     mw = A.world_matrix_at(h.rig, tgrab, "chest")
     hold_spot = mw @ V((0, 0.05, -0.32))
     f.place(tgrab, f.pos_at(tgrab), f.yaw_at(tgrab))
-    f.place(tgrab + 6, A.carry_spot(h, tgrab + 6), h.yaw_at(tgrab))
+    f.place(tgrab + 6, A.carry_spot(h, tgrab + 6, f), h.yaw_at(tgrab))
     f.pose(tgrab + 6, "scared")
     con1 = A.attach_to(f.rig, h.rig, tgrab + 6, bone="chest", name="carried1")
     h.pose(tgrab + 6, "carry")
