@@ -540,7 +540,7 @@ def build(ctx, F):
     e.glow(ttr + 21, 0.5, "iris", "CONSTANT")
     # he has stamped himself OBSOLETE - and his own rules apply: he looks down at the stamp, the verdict
     # buzzes, he salutes, rolls to the empty cage, hops in and pulls the door shut behind himself
-    c_root, c_door, _ = cages["funke"]
+    c_root, c_door, _ = cages["hedda"]  # her cage: tall enough, and its lid still stands open
     e.pose(ttr + 26, {"body": (28, 0, 0), "head": (35, 0, 0)})  # looks down at the stamp on his chest
     A.event(ttr + 32, "verdict_buzz")
     e.glow(ttr + 32, 12.0, "iris", "CONSTANT")
@@ -553,24 +553,27 @@ def build(ctx, F):
     e.pose(ttr + 62, {"arm_L": (20, 0, -10), "fore_L": (20, 0, 0), "hand_L": (0, 0, 0)})
     e.hold_place(ttr + 60)
     cpos = A.world_matrix_at(c_root, ttr + 100).translation
-    front = c_root.matrix_world.to_3x3() @ V((0, -1.0, 0))  # the door is in the cage's front face
+    front = c_root.matrix_world.to_3x3() @ V((0, -1.0, 0))
     front.z = 0
-    below = V((cpos.x, cpos.y, 0)) + front.normalized() * 1.2
+    below = V((cpos.x, cpos.y, 0)) + front.normalized() * 1.4
     tr_end = e.roll(ttr + 62, [e.pos_at(ttr + 60), below], speed=3.0, lean=8)
     th = tr_end + 4
     e.place(th, None, math.degrees(A.yaw_towards(V((cpos.x, cpos.y, 0)) - below)))
-    A.arc(e.rig, th + 2, th + 16, below, cpos + V((0, 0, 0.05)), height=1.0)  # the same hop as over the belt
-    A.event(th + 16, "heavy_land")
-    e.bone_scale(th + 14, "body", (1, 1, 1))
-    e.bone_scale(th + 18, "body", (1.3, 1.3, 0.42))
-    e.pose(th + 18, "tangled")
-    # reaches back out and pulls the door to
-    e.pose(th + 24, {"arm_L": (90, 0, -60), "fore_L": (30, 0, 0)})
-    e.pose(th + 30, {"arm_L": (60, 0, 10), "fore_L": (60, 0, 0)}, interp="LINEAR")
+    e.pose(th, {"body": (15, 0, 0)})  # crouch for the jump
+    A.arc(e.rig, th + 2, th + 18, below, cpos + V((0, 0, 0.05)), height=2.4)  # up and in over the wall
+    A.event(th + 18, "heavy_land")
+    e.bone_scale(th + 16, "body", (1, 1, 1))
+    e.bone_scale(th + 20, "body", (1.3, 1.3, 0.42))
+    e.pose(th + 20, "tangled")
+    # reaches up and pulls the lid down on himself - it lands on his hat
+    e.pose(th + 24, {"arm_L": (175, 0, -10), "fore_L": (10, 0, 0)})
+    e.pose(th + 30, {"arm_L": (120, 0, -10), "fore_L": (40, 0, 0)}, interp="LINEAR")
     c_door.keyframe_insert("rotation_euler", frame=th + 25)
-    c_door.rotation_euler.z = 0
+    c_door.rotation_euler.x = 0
     c_door.keyframe_insert("rotation_euler", frame=th + 30)
     A.event(th + 30, "cage_slam")
+    e.bone_scale(th + 29, "head", (1, 1, 1))
+    e.bone_scale(th + 31, "head", (1.25, 1.25, 0.55))  # hat squashed flat
     h.face(th + 8, "surprised")  # Hedda watches him lock himself up
     for d in ctx.decal_funke:
         A.hide(d, ttr + 30, True)
@@ -611,7 +614,7 @@ def build(ctx, F):
     B.shot(ctx, 5, "S5_c6_uprising", tE + 22, [(t_jam + 20, Hd(-3.5, -8.5, 2.2), Hd(4.0, -1.5, 1.2)),
                                                  (tsc + 20, Hd(-3.0, -8.0, 2.4), Hd(4.0, -1.5, 1.4))], lens=26)
     B.shot(ctx, 5, "S5_c6b_selfstamp", ttr + 8, [(ttr + 8, Hd(1.6, -5.4, 2.0), epos + V((0, 0, 1.6)))], lens=35)
-    B.shot(ctx, 5, "S5_c6c_cage", ttr + 62, [(ttr + 62, Hd(belt_x(9.2, t_jam) - 1.0, -3.6, 1.6), cpos + V((0, 0, 0.7)))],
+    B.shot(ctx, 5, "S5_c6c_cage", ttr + 62, [(ttr + 62, Hd(belt_x(7.0, t_jam) - 1.6, -4.6, 1.9), cpos + V((0, 0, 1.0)))],
            lens=32)
     # ------------------------------------------------------------------ 5.7 escape
     tx = tsc + 26

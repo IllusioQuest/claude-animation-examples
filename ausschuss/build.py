@@ -320,19 +320,33 @@ def main():
             ev["seq"] = i
         ctx.bounds[i] = (F, F_end)
         print(f"trim seq{i}", trim_overrun(F_end))
-        print(f"seq{i}", F, F_end, round(time.time() - t0, 1))
+        print(f"seq{i}", F, F_end, round(time.time() - t0, 1), flush=True)
         F = F_end + 1
     total_end = F - 1
+    def lap(what):
+        print(f"pass {what}", round(time.time() - t0, 1), flush=True)
     import relief
-    relief.apply(ctx)
-    dressing.animate(ctx)
-    handheld_pass(ctx)
+    if not quick:  # the look-only passes: skipped for a quick stills check
+        relief.apply(ctx)
+    lap("relief")
+    if not quick:
+        dressing.animate(ctx)
+    lap("dressing")
+    if not quick:
+        handheld_pass(ctx)
+    lap("handheld")
     import life
-    life.apply(ctx, total_end)
+    if not quick:
+        life.apply(ctx, total_end)
+    lap("life")
     for actor, c0, c1 in ctx.carry_ranges:  # after every sequence: nothing later re-keys the arms
         A.carry_arms(actor, c0, c1)
-    clear_foreground(ctx)  # last, on the final layout: earlier passes still move things
+    lap("carry")
+    if not quick:
+        clear_foreground(ctx)  # last, on the final layout: earlier passes still move things
+    lap("foreground")
     check_glides()
+    lap("glides")
     import cloth
     if not quick:
         bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)  # the cloth cache lives next to the saved file
