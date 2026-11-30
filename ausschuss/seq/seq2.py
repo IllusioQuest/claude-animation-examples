@@ -173,6 +173,10 @@ def build(ctx, F):
                    "spine": (14, 0, 0)})
     A.event(t_ins, "click")
     A.hide(lens, t_ins, True)
+    for ch in lens.children_recursive:  # its meshes too (hiding the empty alone left them on her hand)
+        fc = ch.animation_data.action.fcurves.find("hide_render") if ch.animation_data and ch.animation_data.action else None
+        A.hide(ch, t_ins - 1, bool(fc.evaluate(t_ins - 1)) if fc else ch.hide_render)
+        A.hide(ch, t_ins, True)
     for ob in grp["eye"]:
         A.hide(ob, t_ins, False)
     h.pose(t_ins + 8, "work")

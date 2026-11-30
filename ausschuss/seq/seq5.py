@@ -591,7 +591,7 @@ def build(ctx, F):
     h.pose(tsc - 6, "bend_down")
     f.place(tsc, f_by_h, None)
     hm = A.world_matrix_at(h.rig, tsc + 8, "chest")
-    f.place(tsc + 8, A.carry_spot(h, tsc + 8, f), h.yaw_at(tsc + 8))
+    A.carry_place(h, f, tsc + 8)
     con_c = A.attach_to(f.rig, h.rig, tsc + 8, bone="chest", name="carried5")
     h.pose(tsc + 8, "carry")
     h.face(tsc + 10, "happy")

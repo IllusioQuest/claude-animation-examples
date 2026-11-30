@@ -114,15 +114,22 @@ def carry_spot(actor, f, robot=None):
     return seat - Vector((0, 0, lift))
 
 
-CRADLE = {"upper_arm_L": (35, 0, 6), "upper_arm_R": (35, 0, 6), "forearm_L": (80, 0, -25), "forearm_R": (80, 0, -25),
-          "hand_L": (0, 0, 0), "hand_R": (0, 0, 0)}
+# hip carry (worked out on the rig with test renders): the robot sits on her right forearm against her coat,
+# her left arm crosses her body and that hand rests on his flank. Asymmetric - the actor mirrors Y/Z of _R.
+CRADLE = {"upper_arm_R": (5, 13, 6), "forearm_R": (67, -1, -33), "hand_R": (51, -45, -52),
+          "upper_arm_L": (26, 6, -2), "forearm_L": (75, 39, -10), "hand_L": (-44, -15, 2)}
+# where the carried robot's origin sits in her chest bone's space (y along the spine, z forward, x sideways)
+# and how he is turned there (upright, 10 deg outwards, facing forward)
+CARRY_AT = (-0.15, -0.39, 0.225)
+CARRY_ROT = (-90.0, -10.0, 0.0)
+# his limbs while carried: legs dangle forward over her forearm, left claw on her hand, right arm relaxed
+ROBOT_CARRIED = {"leg_L": (62, 0, 24), "leg_R": (55, 0, 8), "foot_L": (-50, 0, 0), "foot_R": (-45, 0, 0),
+                 "arm_L": (40, 0, -5), "arm_R": (15, 0, 10), "fore_L": (55, 0, 0), "fore_R": (30, 0, 0)}
 
 
-def carry_arms(actor, f0, f1, step=6):
-    """While she carries the robot (f0..f1) her arms hold him: every arm key in the range (walk/run swing,
-    gestures) is replaced by the cradle, so he never floats in front of a swinging or hanging arm."""
+def _replace_keys(actor, pose_, f0, f1, step):
     act = actor.rig.animation_data.action
-    names = [f'pose.bones["{b}"]' for b in CRADLE]
+    names = [f'pose.bones["{b}"]' for b in pose_]
     for fc in act.fcurves:
         if any(fc.data_path.startswith(n) for n in names):
             for kp in reversed(list(fc.keyframe_points)):
@@ -130,7 +137,29 @@ def carry_arms(actor, f0, f1, step=6):
                     fc.keyframe_points.remove(kp)
             fc.update()
     for fr in list(range(f0, f1, step)) + [f1]:
-        actor.pose(fr, CRADLE)
+        actor.pose(fr, pose_)
+
+
+def carry_arms(actor, f0, f1, step=6, robot=None):
+    """While she carries the robot (f0..f1) her arms hold him: every arm key in the range (walk/run swing,
+    gestures) is replaced by the hip carry, and his limb keys by the carried pose."""
+    _replace_keys(actor, CRADLE, f0, f1, step)
+    if robot is not None:
+        _replace_keys(robot, ROBOT_CARRIED, f0, f1, step)
+
+
+def carry_place(actor, robot, f):
+    """Key the robot at frame f exactly in the carry spot (CARRY_AT / CARRY_ROT in her chest space).
+    Attach him to her chest at f afterwards (attach_to keeps this placement)."""
+    from mathutils import Matrix, Euler
+    cm = world_matrix_at(actor.rig, f, "chest")
+    m = Matrix.Translation(CARRY_AT) @ Euler([math.radians(a) for a in CARRY_ROT], "XYZ").to_matrix().to_4x4()
+    loc, rot, _ = (cm @ m).decompose()
+    ob = robot.rig
+    ob.location = loc
+    ob.rotation_euler = rot.to_euler("XYZ", ob.rotation_euler)
+    ob.keyframe_insert("location", frame=f)
+    ob.keyframe_insert("rotation_euler", frame=f)
 
 
 def ease(t, kind="inout"):

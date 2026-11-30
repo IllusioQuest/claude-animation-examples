@@ -167,7 +167,7 @@ def build(ctx, F):
     f.glow(F, 3.0, "bulb")
     A.key(ctx.funke_light.data, "energy", F, 1.0)
     hm = A.world_matrix_at(h.rig, F, "chest")
-    f.place(F, A.carry_spot(h, F, f), h.yaw_at(F))
+    A.carry_place(h, f, F)
     con = A.attach_to(f.rig, h.rig, F, bone="chest", name="carried6")
     hw = h.walk(F + 2, [a0, a1], speed=0.9, stride=0.45, end_pose=None)
     fr = F + 2
