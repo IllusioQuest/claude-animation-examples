@@ -127,6 +127,37 @@ ROBOT_CARRIED = {"leg_L": (62, 0, 24), "leg_R": (55, 0, 8), "foot_L": (-50, 0, 0
                  "arm_L": (40, 0, -5), "arm_R": (15, 0, 10), "fore_L": (55, 0, 0), "fore_R": (30, 0, 0)}
 
 
+# running: she clutches him high on both forearms against her chest, hunched protectively over him (his
+# lens still faces forward, her face stays visible beside his head)
+CRADLE_RUN = {"upper_arm_R": (34, 5, 0), "forearm_R": (70, 32, -10), "hand_R": (10, 0, -35),
+              "upper_arm_L": (34, 5, 0), "forearm_L": (70, 32, -10), "hand_L": (10, 0, -35)}
+TORSO_RUN = {"spine": (6, 0, 0), "chest": (10, 0, 0), "head": (-12, 0, -6)}  # added on top of the run cycle
+CARRY_AT_RUN = (-0.07, -0.18, 0.29)
+CARRY_ROT_RUN = (-90.0, 0.0, 12.0)
+ROBOT_RUN = {"leg_L": (72, 0, 10), "leg_R": (72, 0, 10), "foot_L": (-60, 0, 0), "foot_R": (-60, 0, 0),
+             "arm_L": (20, 0, -10), "arm_R": (20, 0, -10), "fore_L": (40, 0, 0), "fore_R": (40, 0, 0)}
+ROBOT_RUN_HEAD = {"head": (-4, 0, -10), "antenna": (75, 0, 35)}
+
+
+def add_rot_delta(actor, bone, delta, f0, f1, ramp=6):
+    """Add a rotation offset (degrees) to a bone's own keys over f0..f1, eased in/out over `ramp` frames."""
+    act = actor.rig.animation_data.action
+    path = f'pose.bones["{bone}"].rotation_euler'
+    for i, d in enumerate(delta):
+        if not d:
+            continue
+        fc = act.fcurves.find(path, index=i) or act.fcurves.new(path, index=i, action_group=bone)
+        for fr in (f0 - ramp, f0, f1, f1 + ramp):
+            fc.keyframe_points.insert(fr, fc.evaluate(fr))
+        r = math.radians(d)
+        for kp in fc.keyframe_points:
+            if f0 <= kp.co.x <= f1:
+                kp.co.y += r
+                kp.handle_left.y += r
+                kp.handle_right.y += r
+        fc.update()
+
+
 def _replace_keys(actor, pose_, f0, f1, step):
     act = actor.rig.animation_data.action
     names = [f'pose.bones["{b}"]' for b in pose_]
@@ -140,25 +171,32 @@ def _replace_keys(actor, pose_, f0, f1, step):
         actor.pose(fr, pose_)
 
 
-def carry_arms(actor, f0, f1, step=6, robot=None, bob=False):
+def carry_arms(actor, f0, f1, step=6, robot=None, run=False):
     """While she carries the robot (f0..f1) her arms hold him: every arm key in the range (walk/run swing,
-    gestures) is replaced by the hip carry, and his limb keys by the carried pose. bob (while she runs):
-    his head and antenna rock a little with her stride instead of riding along rigidly."""
-    _replace_keys(actor, CRADLE, f0, f1, step)
+    gestures) is replaced by the carry (hip carry, or the high two-arm clutch while she runs), and his limb
+    keys by the carried pose. Running, she also hunches over him and his head and antenna rock a little
+    with her stride instead of riding along rigidly."""
+    _replace_keys(actor, CRADLE_RUN if run else CRADLE, f0, f1, step)
+    if run:
+        for b, d in TORSO_RUN.items():
+            add_rot_delta(actor, b, d, f0, f1)
     if robot is not None:
-        _replace_keys(robot, ROBOT_CARRIED, f0, f1, step)
-        if bob:
+        _replace_keys(robot, ROBOT_RUN if run else ROBOT_CARRIED, f0, f1, step)
+        if run:
+            hx, _, hz = ROBOT_RUN_HEAD["head"]
+            ax, _, az = ROBOT_RUN_HEAD["antenna"]
             for k, fr in enumerate(range(f0, f1, 5)):
                 s_ = 1 if k % 2 else -1
-                robot.pose(fr, {"head": (-8 + 4 * s_, 0, 3 * s_), "antenna": (15 - 10 * s_, 0, 25 + 8 * s_)})
+                robot.pose(fr, {"head": (hx + 4 * s_, 0, hz + 3 * s_), "antenna": (ax - 10 * s_, 0, az + 8 * s_)})
 
 
-def carry_place(actor, robot, f):
-    """Key the robot at frame f exactly in the carry spot (CARRY_AT / CARRY_ROT in her chest space).
-    Attach him to her chest at f afterwards (attach_to keeps this placement)."""
+def carry_place(actor, robot, f, run=False):
+    """Key the robot at frame f exactly in the carry spot (CARRY_AT / CARRY_ROT in her chest space, or the
+    running clutch). Attach him to her chest at f afterwards (attach_to keeps this placement)."""
     from mathutils import Matrix, Euler
     cm = world_matrix_at(actor.rig, f, "chest")
-    m = Matrix.Translation(CARRY_AT) @ Euler([math.radians(a) for a in CARRY_ROT], "XYZ").to_matrix().to_4x4()
+    at, rot_ = (CARRY_AT_RUN, CARRY_ROT_RUN) if run else (CARRY_AT, CARRY_ROT)
+    m = Matrix.Translation(at) @ Euler([math.radians(a) for a in rot_], "XYZ").to_matrix().to_4x4()
     loc, rot, _ = (cm @ m).decompose()
     ob = robot.rig
     ob.location = loc

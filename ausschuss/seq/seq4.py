@@ -50,7 +50,7 @@ def build(ctx, F):
     mw = A.world_matrix_at(h.rig, tgrab, "chest")
     hold_spot = mw @ V((0, 0.05, -0.32))
     f.place(tgrab, f.pos_at(tgrab), f.yaw_at(tgrab))
-    A.carry_place(h, f, tgrab + 6)
+    A.carry_place(h, f, tgrab + 6, run=True)
     f.pose(tgrab + 6, "scared")
     con1 = A.attach_to(f.rig, h.rig, tgrab + 6, bone="chest", name="carried1")
     h.pose(tgrab + 6, "carry")
@@ -282,7 +282,7 @@ def build(ctx, F):
     e.pose(tn, "net_up", interp="LINEAR")
     A.event(tn - 4, "whoosh")
     A.detach(f.rig, con1, tn + 2)
-    ctx.carry_ranges.append((h, tgrab + 6, tn - 4, True))  # running: his head rocks along
+    ctx.carry_ranges.append((h, tgrab + 6, tn - 4, True))  # running: the high two-arm clutch
     ring = e.net_ring(tn + 10)
     A.arc(f.rig, tn + 2, tn + 10, A.world_matrix_at(f.rig, tn + 2).translation, ring - V((0, 0, 0.45)), height=0.6,
           spin=(2 * math.pi, 0, 0))

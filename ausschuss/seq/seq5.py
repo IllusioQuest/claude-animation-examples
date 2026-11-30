@@ -591,7 +591,7 @@ def build(ctx, F):
     h.pose(tsc - 6, "bend_down")
     f.place(tsc, f_by_h, None)
     hm = A.world_matrix_at(h.rig, tsc + 8, "chest")
-    A.carry_place(h, f, tsc + 8)
+    A.carry_place(h, f, tsc + 8, run=True)
     con_c = A.attach_to(f.rig, h.rig, tsc + 8, bone="chest", name="carried5")
     h.pose(tsc + 8, "carry")
     h.face(tsc + 10, "happy")
@@ -688,7 +688,7 @@ def build(ctx, F):
         fr += 16
     END = min(ho + C.sec(1.5), to + C.sec(4.4))
     B.set_end(ctx, 5, END)
-    ctx.carry_ranges.append((h, tsc + 8, END, True))  # running out: his head rocks along
+    ctx.carry_ranges.append((h, tsc + 8, END, True))  # running out: the high two-arm clutch
     A.set_interp(e.rig, "scale", th + 23, "CONSTANT")  # unfolded again for whatever comes after this sequence
     e.rig.scale = (1, 1, 1)
     e.rig.keyframe_insert("scale", frame=END + 1)
