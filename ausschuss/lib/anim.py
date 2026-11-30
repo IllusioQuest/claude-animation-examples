@@ -140,12 +140,17 @@ def _replace_keys(actor, pose_, f0, f1, step):
         actor.pose(fr, pose_)
 
 
-def carry_arms(actor, f0, f1, step=6, robot=None):
+def carry_arms(actor, f0, f1, step=6, robot=None, bob=False):
     """While she carries the robot (f0..f1) her arms hold him: every arm key in the range (walk/run swing,
-    gestures) is replaced by the hip carry, and his limb keys by the carried pose."""
+    gestures) is replaced by the hip carry, and his limb keys by the carried pose. bob (while she runs):
+    his head and antenna rock a little with her stride instead of riding along rigidly."""
     _replace_keys(actor, CRADLE, f0, f1, step)
     if robot is not None:
         _replace_keys(robot, ROBOT_CARRIED, f0, f1, step)
+        if bob:
+            for k, fr in enumerate(range(f0, f1, 5)):
+                s_ = 1 if k % 2 else -1
+                robot.pose(fr, {"head": (-8 + 4 * s_, 0, 3 * s_), "antenna": (15 - 10 * s_, 0, 25 + 8 * s_)})
 
 
 def carry_place(actor, robot, f):

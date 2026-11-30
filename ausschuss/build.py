@@ -339,8 +339,8 @@ def main():
     if not quick:
         life.apply(ctx, total_end)
     lap("life")
-    for actor, c0, c1 in ctx.carry_ranges:  # after every sequence: nothing later re-keys the arms
-        A.carry_arms(actor, c0, c1, robot=ctx.funke)
+    for actor, c0, c1, *opt in ctx.carry_ranges:  # after every sequence: nothing later re-keys the arms
+        A.carry_arms(actor, c0, c1, robot=ctx.funke, bob=bool(opt and opt[0]))
     lap("carry")
     if not quick:
         clear_foreground(ctx)  # last, on the final layout: earlier passes still move things

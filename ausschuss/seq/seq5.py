@@ -688,7 +688,7 @@ def build(ctx, F):
         fr += 16
     END = min(ho + C.sec(1.5), to + C.sec(4.4))
     B.set_end(ctx, 5, END)
-    ctx.carry_ranges.append((h, tsc + 8, END))
+    ctx.carry_ranges.append((h, tsc + 8, END, True))  # running out: his head rocks along
     A.set_interp(e.rig, "scale", th + 23, "CONSTANT")  # unfolded again for whatever comes after this sequence
     e.rig.scale = (1, 1, 1)
     e.rig.keyframe_insert("scale", frame=END + 1)
