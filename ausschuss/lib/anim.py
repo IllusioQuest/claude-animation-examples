@@ -143,8 +143,11 @@ def _replace_keys(actor, pose_, f0, f1, step):
 def carry_arms(actor, f0, f1, step=6, robot=None, bob=False):
     """While she carries the robot (f0..f1) her arms hold him: every arm key in the range (walk/run swing,
     gestures) is replaced by the hip carry, and his limb keys by the carried pose. bob (while she runs):
-    his head and antenna rock a little with her stride instead of riding along rigidly."""
-    _replace_keys(actor, CRADLE, f0, f1, step)
+    only the carrying right arm is fixed - the free left arm keeps its run-cycle swing for balance (the way
+    people run with a child on the hip; game engines do one-handed carries the same way) - and his head and
+    antenna rock a little with her stride instead of riding along rigidly."""
+    held = {b: v for b, v in CRADLE.items() if b.endswith("_R")} if bob else CRADLE
+    _replace_keys(actor, held, f0, f1, step)
     if robot is not None:
         _replace_keys(robot, ROBOT_CARRIED, f0, f1, step)
         if bob:
