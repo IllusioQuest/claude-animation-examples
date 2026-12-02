@@ -114,17 +114,21 @@ def carry_spot(actor, f, robot=None):
     return seat - Vector((0, 0, lift))
 
 
-# hip carry (worked out on the rig with test renders): the robot sits on her right forearm against her coat,
-# her left arm crosses her body and that hand rests on his flank. Asymmetric - the actor mirrors Y/Z of _R.
-CRADLE = {"upper_arm_R": (5, 13, 6), "forearm_R": (67, -1, -33), "hand_R": (51, -45, -52),
-          "upper_arm_L": (26, 6, -2), "forearm_L": (75, 39, -10), "hand_L": (-44, -15, 2)}
-# where the carried robot's origin sits in her chest bone's space (y along the spine, z forward, x sideways)
-# and how he is turned there (upright, 10 deg outwards, facing forward)
-CARRY_AT = (-0.15, -0.39, 0.225)
-CARRY_ROT = (-90.0, -10.0, 0.0)
-# his limbs while carried: legs dangle forward over her forearm, left claw on her hand, right arm relaxed
-ROBOT_CARRIED = {"leg_L": (62, 0, 24), "leg_R": (55, 0, 8), "foot_L": (-50, 0, 0), "foot_R": (-45, 0, 0),
-                 "arm_L": (40, 0, -5), "arm_R": (15, 0, 10), "fore_L": (55, 0, 0), "fore_R": (30, 0, 0)}
+# carrying Funke: she hugs him to her belly with both arms - forearms along his sides, both hands at the sides
+# of his "neck" (the waist between his round body and his head), his back against her coat. Worked out with a
+# reduced 3D physics test (Funke = free rigid body, Hedda = capsules on her animated bones, gravity, friction
+# 0.6, hands pressing 20 N): this hold keeps him within 0.3-2.4 cm while she stands, walks and runs. Holds from
+# below only (forearm shelf, hip carry) let him slide off; hands lower on his belly let him slip down between
+# her arms while she runs. Arm targets solved by IK in her chest space; the actor mirrors Y/Z of _R.
+CRADLE = {"upper_arm_R": (24, -20, 12), "forearm_R": (85, 45, 2), "hand_R": (-6, 0, 2),
+          "upper_arm_L": (30, -23, 4), "forearm_L": (71, 51, -7), "hand_L": (-3, 0, 2)}
+# where the carried robot's origin (his feet) sits in her chest bone's space (y along the spine, z forward,
+# x sideways): his body centre at (-0.013, -0.185, 0.35), upright, facing forward
+CARRY_AT = (-0.013, -0.506, 0.35)
+CARRY_ROT = (-90.0, 0.0, 0.0)
+# his limbs while carried: legs hanging a little forward, arms resting on her forearms
+ROBOT_CARRIED = {"leg_L": (30, 0, 6), "leg_R": (30, 0, 6), "foot_L": (-20, 0, 0), "foot_R": (-20, 0, 0),
+                 "arm_L": (20, 0, -10), "arm_R": (20, 0, -10), "fore_L": (30, 0, 0), "fore_R": (30, 0, 0)}
 
 
 def _replace_keys(actor, pose_, f0, f1, step):
@@ -142,12 +146,9 @@ def _replace_keys(actor, pose_, f0, f1, step):
 
 def carry_arms(actor, f0, f1, step=6, robot=None, bob=False):
     """While she carries the robot (f0..f1) her arms hold him: every arm key in the range (walk/run swing,
-    gestures) is replaced by the hip carry, and his limb keys by the carried pose. bob (while she runs):
-    only the carrying right arm is fixed - the free left arm keeps its run-cycle swing for balance (the way
-    people run with a child on the hip; game engines do one-handed carries the same way) - and his head and
-    antenna rock a little with her stride instead of riding along rigidly."""
-    held = {b: v for b, v in CRADLE.items() if b.endswith("_R")} if bob else CRADLE
-    _replace_keys(actor, held, f0, f1, step)
+    gestures) is replaced by the two-armed carry, and his limb keys by the carried pose. bob (while she
+    runs): his head and antenna rock a little with her stride instead of riding along rigidly."""
+    _replace_keys(actor, CRADLE, f0, f1, step)
     if robot is not None:
         _replace_keys(robot, ROBOT_CARRIED, f0, f1, step)
         if bob:
