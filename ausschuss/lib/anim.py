@@ -114,21 +114,23 @@ def carry_spot(actor, f, robot=None):
     return seat - Vector((0, 0, lift))
 
 
-# carrying Funke: she hugs him to her belly with both arms - forearms along his sides, both hands at the sides
-# of his "neck" (the waist between his round body and his head), his back against her coat. Worked out with a
-# reduced 3D physics test (Funke = free rigid body, Hedda = capsules on her animated bones, gravity, friction
-# 0.6, hands pressing 20 N): this hold keeps him within 0.3-2.4 cm while she stands, walks and runs. Holds from
-# below only (forearm shelf, hip carry) let him slide off; hands lower on his belly let him slip down between
-# her arms while she runs. Arm targets solved by IK in her chest space; the actor mirrors Y/Z of _R.
-CRADLE = {"upper_arm_R": (24, -20, 12), "forearm_R": (85, 45, 2), "hand_R": (-6, 0, 2),
-          "upper_arm_L": (30, -23, 4), "forearm_L": (71, 51, -7), "hand_L": (-3, 0, 2)}
+# carrying Funke: a two-armed hug - her forearms along his sides, both hands in front under his round belly,
+# his back against her coat; he holds on to her coat with his claws. Worked out with a reduced 3D physics test
+# (Funke = free rigid body, Hedda = capsules on her animated bones, gravity, friction 0.6, hands pressing
+# ~20 N, his claws ~40 N): his belly sits in the ring of her arms (wider than the gap between her hands, so he
+# cannot slip through), within 1-2 cm while she stands and walks, 4 cm running. Holds from below only
+# (forearm shelf, hip carry) let him slide off. Arm targets solved by IK in her chest space; the actor
+# mirrors Y/Z of _R.
+CRADLE = {"upper_arm_R": (29, -21, 0), "forearm_R": (56, 56, 6), "hand_R": (8, 0, -16),
+          "upper_arm_L": (29, -21, 0), "forearm_L": (56, 56, 6), "hand_L": (8, 0, -16)}
 # where the carried robot's origin (his feet) sits in her chest bone's space (y along the spine, z forward,
-# x sideways): his body centre at (-0.013, -0.185, 0.35), upright, facing forward
-CARRY_AT = (-0.013, -0.506, 0.35)
+# x sideways): his body centre at (0, -0.078, 0.332) - where it came to rest in the test - upright, facing
+# forward
+CARRY_AT = (0.0, -0.399, 0.332)
 CARRY_ROT = (-90.0, 0.0, 0.0)
-# his limbs while carried: legs hanging a little forward, arms resting on her forearms
+# his limbs while carried: legs hanging a little forward, arms reaching back, claws holding on to her coat
 ROBOT_CARRIED = {"leg_L": (30, 0, 6), "leg_R": (30, 0, 6), "foot_L": (-20, 0, 0), "foot_R": (-20, 0, 0),
-                 "arm_L": (20, 0, -10), "arm_R": (20, 0, -10), "fore_L": (30, 0, 0), "fore_R": (30, 0, 0)}
+                 "arm_L": (-55, 0, -35), "arm_R": (-55, 0, -35), "fore_L": (45, 0, 0), "fore_R": (45, 0, 0)}
 
 
 def _replace_keys(actor, pose_, f0, f1, step):
