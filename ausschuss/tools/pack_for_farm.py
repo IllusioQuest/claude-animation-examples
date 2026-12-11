@@ -1,7 +1,7 @@
 """Write a self-contained copy of a built blend for a render farm: the coat simulation baked into the file
 itself (no blendcache folder), every external file packed. The original file is not touched.
 
-    blender -b ausschuss.blend --python tools/pack_for_farm.py [-- out.blend]
+    blender -b ausschuss.blend --python tools/pack_for_farm.py [-- out.blend] [--to-cycles] [--samples=64]
 
 The farm renders the scene "FILM" (frames 1-6857, 24 fps); its sequencer strips pull in the six
 sequence scenes. The soundtrack is packed into the file as a sound strip in FILM (sound/soundtrack.wav or .ogg).
@@ -16,7 +16,11 @@ import cloth as CL
 
 t0 = time.time()
 src = bpy.data.filepath
-out = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else os.path.splitext(src)[0] + "_farm.blend"
+args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+CYCLES = "--to-cycles" in args  # (not "--cycles": the Cycles add-on parses argv and rejects it) farms that only render Cycles (lib/cycles_look.py keeps the EEVEE look)
+SAMPLES = next((int(a.split("=")[1]) for a in args if a.startswith("--samples=")), 64)
+files = [a for a in args if not a.startswith("--")]
+out = files[0] if files else os.path.splitext(src)[0] + ("_farm_cycles.blend" if CYCLES else "_farm.blend")
 out = os.path.abspath(out)
 # continue as the farm file right away: freeing a disk bake below would otherwise delete the source
 # file's blendcache_<name>/ folder (it now looks in blendcache_<farm name>/ instead)
@@ -58,14 +62,18 @@ if film and film.sequence_editor and snd:
 import sets as S_
 for s_ in bpy.data.scenes:
     S_.quality(s_, preview=False)
+if CYCLES:
+    import cycles_look
+    cycles_look.apply(samples=SAMPLES)
 if film:
     film.render.image_settings.file_format = "PNG"
     film.render.image_settings.color_mode = "RGB"
     film.render.image_settings.compression = 15
     film.render.filepath = "//render/film/f_"
     film.render.use_file_extension = True
-    print("FILM", film.render.resolution_x, film.render.resolution_y, film.render.resolution_percentage, "%",
-          film.eevee.taa_render_samples, "samples ->", film.render.filepath)
+    print("FILM", film.render.engine, film.render.resolution_x, film.render.resolution_y,
+          film.render.resolution_percentage, "%", film.cycles.samples if CYCLES else film.eevee.taa_render_samples,
+          "samples ->", film.render.filepath)
 # every scene needs an active camera: farm preflights refuse a scene without one. FILM only plays its
 # sequencer strips (with strips present Blender renders the sequencer, not the camera), so it gets a
 # placeholder; the sequence scenes switch cameras with markers and get their first marker camera.

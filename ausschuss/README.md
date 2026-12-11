@@ -78,7 +78,9 @@ selbst (kein `blendcache_*`-Ordner nötig), alle externen Dateien sind eingepack
 blender -b ausschuss.blend --python tools/pack_for_farm.py
 ```
 
-Das schreibt `ausschuss_farm.blend` (die Originaldatei bleibt unverändert). Auf der Farm die Szene
+Das schreibt `ausschuss_farm.blend` (die Originaldatei bleibt unverändert).
+Für Farmen, die nur Cycles rendern: `-- --to-cycles [--samples=64]` schreibt
+`ausschuss_farm_cycles.blend` (GPU, Denoiser, Nebel wie in EEVEE nach 250 m abgeschnitten; `lib/cycles_look.py`). Auf der Farm die Szene
 `FILM` rendern, Bilder 1–6857, 24 fps.
 
 Die Farm-Datei hat immer finale Qualität (1920×1080, 100 %, 64 Samples), auch wenn der Build eine
