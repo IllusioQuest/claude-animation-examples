@@ -593,3 +593,67 @@ def release_all(ob, f):
                 if "influence" in fcu.data_path:
                     for kp in fcu.keyframe_points:
                         kp.interpolation = "CONSTANT"
+
+
+def smooth_starts(ob, f_start, f_end, cuts, fps=24, jump=1.5, ramp=(4, 10)):
+    """Soften instant starts and stops of an object's own location animation: where its speed jumps by more
+    than `jump` m/s within one frame (on the ground - not a landing, cut or teleport), the motion over a short
+    window after a start / before a stop is replaced by a cubic Hermite segment that keeps the positions and
+    velocities at the window's ends, so it accelerates and brakes over a few frames. Durations and every
+    other key stay as they are. Returns the frames it changed."""
+    ad = ob.animation_data
+    if not ad or not ad.action:
+        return []
+    fcs = [ad.action.fcurves.find("location", index=i) for i in range(3)]
+    if not all(fcs):
+        return []
+
+    def P(f):
+        return Vector([fc.evaluate(f) for fc in fcs])
+
+    def constrained(f):
+        for c in ob.constraints:
+            fc = ad.action.fcurves.find(f'constraints["{c.name}"].influence')
+            if (fc.evaluate(f) if fc else c.influence) > 0.01:
+                return True
+        return False
+
+    changed = []
+    f = f_start + 1
+    while f < f_end - 1:
+        p0, p1, p2 = P(f - 1), P(f), P(f + 1)
+        v1, v2 = (p1 - p0) * fps, (p2 - p1) * fps
+        dv = v2 - v1
+        ok = (dv.length > jump and abs(v1.z) < 1.0 and abs(v2.z) < 1.0 and min(p0.z, p1.z, p2.z) > -100
+              and (p1 - p0).length < 0.6 and (p2 - p1).length < 0.6
+              and not any(abs(f - c) <= 1 for c in cuts) and not constrained(f))
+        if not ok:
+            f += 1
+            continue
+        start = v1.length < v2.length  # speeding up: smooth after f; slowing down: before f
+        r = int(max(ramp[0], min(ramp[1], max(v1.length, v2.length) * 2.0)))
+        a, b = (f, f + r) if start else (f - r, f)
+        if any(a - 1 <= c <= b + 1 for c in cuts) or a < f_start or b > f_end:
+            f += 1
+            continue
+        pa, pb = P(a), P(b)
+        va = (P(a) - P(a - 1)) * fps if not start else Vector((0, 0, 0)) + (P(a) - P(a - 1)) * fps
+        vb = (P(b + 1) - P(b)) * fps
+        T = (b - a) / fps
+        for fc in fcs:
+            for kp in reversed(list(fc.keyframe_points)):
+                if a < kp.co.x < b:
+                    fc.keyframe_points.remove(kp)
+        for g in range(a, b + 1):
+            t = (g - a) / (b - a)
+            h00 = 2 * t ** 3 - 3 * t ** 2 + 1; h10 = t ** 3 - 2 * t ** 2 + t
+            h01 = -2 * t ** 3 + 3 * t ** 2; h11 = t ** 3 - t ** 2
+            p = pa * h00 + va * T * h10 + pb * h01 + vb * T * h11
+            for i, fc in enumerate(fcs):
+                kp = fc.keyframe_points.insert(g, p[i])
+                kp.interpolation = "LINEAR"
+        for fc in fcs:
+            fc.update()
+        changed.append((a, b))
+        f = b + 1
+    return changed

@@ -339,6 +339,16 @@ def main():
     if not quick:
         life.apply(ctx, total_end)
     lap("life")
+    # no instant starts or stops: accelerate and brake over a few frames (inside shots, on the ground)
+    nsm = 0
+    for i, sq in sorted(ctx.seq.items()):
+        scn = sq["scene"]
+        cuts = sorted(m.frame for m in scn.timeline_markers)
+        for actor in ctx.actors:
+            if actor.rig.name in scn.objects:
+                nsm += len(A.smooth_starts(actor.rig, sq["f0"], sq["f1"], cuts, fps=scn.render.fps))
+    print("smoothed starts/stops", nsm)
+    lap("smooth")
     import carry
     for actor, c0, c1, *opt in ctx.carry_ranges:  # after every sequence: nothing later re-keys the arms
         carry.apply(ctx, actor, ctx.funke, c0, c1, run=bool(opt and opt[0]))
