@@ -248,7 +248,7 @@ def apply(ctx, actor, robot, f0, f1, run=False):
             q, nrm, _, dist = tree.find_nearest(palm)
             if q is None:
                 continue
-            want_gap = 0.022  # half the mitten's thickness
+            want_gap = 0.03  # about half the mitten's thickness (it presses in a little, no more)
             delta_w = (q - palm) * ((dist - want_gap) / max(dist, 1e-6))
             delta_l = cm.to_3x3().inverted() @ delta_w
             tgt = bpy.data.objects[f"Hedda_carry_{side}_tgt"]
