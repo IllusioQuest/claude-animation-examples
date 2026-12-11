@@ -205,7 +205,7 @@ def apply(ctx, actor, robot, f0, f1, run=False):
                 e.to_mesh_clear()
             tree = BVHTree.FromPolygons(verts, tris)
             e = bpy.data.objects["Funke_body"].evaluated_get(dg); me = e.to_mesh()
-            gaps.append(min(tree.find_nearest(e.matrix_world @ v.co)[3] for v in me.vertices[::2]))
+            gaps.append(min(tree.find_nearest(e.matrix_world @ v.co)[3] for v in list(me.vertices)[::2]))
             e.to_mesh_clear()
         g = sorted(gaps)[len(gaps) // 2]  # median over the range: lies on her most of the time
         print("carry press", f0, it, round(g, 3), [round(x, 3) for x in gaps])
