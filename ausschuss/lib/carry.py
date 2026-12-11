@@ -156,13 +156,21 @@ def apply(ctx, actor, robot, f0, f1, run=False):
     # 3./4. spring + regrip: Funke's offset from the base hold
     chest = _chest_mats(actor, f0, f1)
     offs = _spring(chest, f0, f1, fps, run, rnd)
-    cF = chest[f0]
     R0 = rot_matrix()
     ob = robot.rig
+    # through the Child Of that holds him (its inverse was set when he was picked up; the torso layer has
+    # changed her chest since, so the chest at f0 is no longer the one the inverse was made from)
+    con_c = None
+    for c in ob.constraints:
+        if c.type == "CHILD_OF" and c.target == actor.rig and c.subtarget == "chest":
+            fcv = ob.animation_data.action.fcurves.find(f'constraints["{c.name}"].influence')
+            if fcv and fcv.evaluate(f0 + 1) > 0.5:
+                con_c = c
+    pre = con_c.inverse_matrix.inverted() if con_c else chest[f0]
     for f in range(f0, f1 + 1):
         d = offs[f]
         tilt = Euler((d.z * 4.0, 0.0, -d.x * 3.0), "XYZ").to_matrix().to_4x4()  # he rocks a little with it
-        basis = cF @ Matrix.Translation(origin_at() + d) @ R0 @ tilt
+        basis = pre @ Matrix.Translation(origin_at() + d) @ R0 @ tilt
         loc, rot, _ = basis.decompose()
         ob.location = loc
         ob.rotation_euler = rot.to_euler("XYZ", ob.rotation_euler)
@@ -200,13 +208,18 @@ def apply(ctx, actor, robot, f0, f1, run=False):
         want = (rig.matrix_world @ rig.pose.bones[f"upper_arm_{side}"].tail).copy()
         con.mute = False
         best = None
-        for ang in (-180, -135, -90, -45, 0, 45, 90, 135):
+        def trial(ang):
             con.pole_angle = math.radians(ang)
             sc.frame_set(f0)
-            got = rig.matrix_world @ rig.pose.bones[f"upper_arm_{side}"].tail
-            err = (got - want).length
-            if best is None or err < best[0]:
-                best = (err, ang)
+            return ((rig.matrix_world @ rig.pose.bones[f"upper_arm_{side}"].tail) - want).length
+        for ang in (-180, -135, -90, -45, 0, 45, 90, 135):
+            e_ = trial(ang)
+            if best is None or e_ < best[0]:
+                best = (e_, ang)
+        for ang in [best[1] + d_ for d_ in range(-20, 21, 4)]:
+            e_ = trial(ang)
+            if e_ < best[0]:
+                best = (e_, ang)
         con.pole_angle = math.radians(best[1])
         print(f"carry ik {side} pole angle {best[1]} elbow error {best[0]:.3f}")
     # 6. Funke's own secondary motion: legs dangle behind the bounce, head and antenna bob, glances back
@@ -226,4 +239,4 @@ def apply(ctx, actor, robot, f0, f1, run=False):
         swing = max(-25.0, min(25.0, -lag * 700.0))
         hb = max(-12.0, min(12.0, -ys.get(f - 2, 0.0) * 300.0))
         robot.pose(f, {"leg_L": (30 + swing, 0, 8), "leg_R": (22 + swing * 0.8, 0, 4),
-                       "head": (-6 + hb, 0, glance.get(f, 0.0)), "antenna": (15 + hb * 2.0, 0, 20)})
+                       "head": (-6 + hb, glance.get(f, 0.0), 0), "antenna": (15 + hb * 2.0, 0, 20)})
