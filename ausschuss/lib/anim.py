@@ -595,7 +595,8 @@ def release_all(ob, f):
                         kp.interpolation = "CONSTANT"
 
 
-def smooth_starts(ob, f_start, f_end, cuts, fps=24, jump=1.5, ramp=(4, 10)):
+def smooth_starts(ob, f_start, f_end, cuts, fps=24, jump=1.5, ramp=(4, 10), path="location", idxs=(0, 1, 2),
+                  per=2.0):
     """Soften instant starts and stops of an object's own location animation: where its speed jumps by more
     than `jump` m/s within one frame (on the ground - not a landing, cut or teleport), the motion over a short
     window after a start / before a stop is replaced by a cubic Hermite segment that keeps the positions and
@@ -604,12 +605,13 @@ def smooth_starts(ob, f_start, f_end, cuts, fps=24, jump=1.5, ramp=(4, 10)):
     ad = ob.animation_data
     if not ad or not ad.action:
         return []
-    fcs = [ad.action.fcurves.find("location", index=i) for i in range(3)]
+    fcs = [ad.action.fcurves.find(path, index=i) for i in idxs]
     if not all(fcs):
         return []
+    on_loc = path == "location"
 
     def P(f):
-        return Vector([fc.evaluate(f) for fc in fcs])
+        return Vector([fc.evaluate(f) for fc in fcs] + [0.0] * (3 - len(fcs)))
 
     def constrained(f):
         for c in ob.constraints:
@@ -624,17 +626,32 @@ def smooth_starts(ob, f_start, f_end, cuts, fps=24, jump=1.5, ramp=(4, 10)):
         p0, p1, p2 = P(f - 1), P(f), P(f + 1)
         v1, v2 = (p1 - p0) * fps, (p2 - p1) * fps
         dv = v2 - v1
-        ok = (dv.length > jump and abs(v1.z) < 1.0 and abs(v2.z) < 1.0 and min(p0.z, p1.z, p2.z) > -100
-              and (p1 - p0).length < 0.6 and (p2 - p1).length < 0.6
+        if on_loc:
+            ground = (abs(v1.z) < 1.0 and abs(v2.z) < 1.0 and min(p0.z, p1.z, p2.z) > -100
+                      and (p1 - p0).length < 0.6 and (p2 - p1).length < 0.6)
+        else:  # a turn: no snaps (> 60 deg in a frame are cuts / resets, not turns)
+            ground = (p1 - p0).length < 1.05 and (p2 - p1).length < 1.05
+        ok = (dv.length > jump and ground
               and not any(abs(f - c) <= 1 for c in cuts) and not constrained(f))
         if not ok:
             f += 1
             continue
         start = v1.length < v2.length  # speeding up: smooth after f; slowing down: before f
-        r = int(max(ramp[0], min(ramp[1], max(v1.length, v2.length) * 2.0)))
+        r = int(max(ramp[0], min(ramp[1], max(v1.length, v2.length) * per)))
         a, b = (f, f + r) if start else (f - r, f)
-        if any(a - 1 <= c <= b + 1 for c in cuts) or a < f_start or b > f_end:
+        # a cut inside the window shortens it (down to 3 frames) instead of cancelling the smoothing
+        if start:
+            b = min([b] + [c - 2 for c in cuts if a < c <= b + 1])
+        else:
+            a = max([a] + [c + 1 for c in cuts if a - 1 <= c < b])
+        if b - a < 3:
             f += 1
+            continue
+        step_max = 0.6 if on_loc else 1.05
+        if (any(a - 1 <= c <= b + 1 for c in cuts) or a < f_start or b > f_end
+                or any(constrained(g) for g in range(a - 1, b + 2))
+                or any((P(g + 1) - P(g)).length > step_max for g in range(a - 1, b + 1))):
+            f += 1  # the window must not reach into a cut, an attachment or a jump (detach, teleport)
             continue
         pa, pb = P(a), P(b)
         va = (P(a) - P(a - 1)) * fps if not start else Vector((0, 0, 0)) + (P(a) - P(a - 1)) * fps
@@ -650,7 +667,7 @@ def smooth_starts(ob, f_start, f_end, cuts, fps=24, jump=1.5, ramp=(4, 10)):
             h01 = -2 * t ** 3 + 3 * t ** 2; h11 = t ** 3 - t ** 2
             p = pa * h00 + va * T * h10 + pb * h01 + vb * T * h11
             for i, fc in enumerate(fcs):
-                kp = fc.keyframe_points.insert(g, p[i])
+                kp = fc.keyframe_points.insert(g, p[i], options={"FAST"})
                 kp.interpolation = "LINEAR"
         for fc in fcs:
             fc.update()

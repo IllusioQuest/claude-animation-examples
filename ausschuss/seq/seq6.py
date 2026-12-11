@@ -156,7 +156,7 @@ def build(ctx, F):
     # ------------------------------------------------------------------ 6.1 arrival
     a0 = HL(1.6, -7.4)  # she is in the frame almost at once
     a1 = HL(0.9, -3.4)
-    h.cut(F, a0, 0)
+    h.cut(F, a0, math.degrees(A.yaw_towards(a1 - a0)))  # already facing her way (no spin after the cut)
     h.pose(F, "stand")
     h.pose(F, "carry")
     h.face(F, "neutral")

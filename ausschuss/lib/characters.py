@@ -777,8 +777,9 @@ ERF_POSES = {
 
 
 class Erfasser(Robot):
-    def roll(self, f0, pts, speed=1.6, lean=8):
-        """Roll along polyline; spins wheel. Returns end frame."""
+    def roll(self, f0, pts, speed=1.6, lean=8, settle=True):
+        """Roll along polyline; spins wheel. Returns end frame. settle=False leaves the body pitch after the
+        arrival to the caller (when an arm action follows right away and owns the body bone)."""
         pts = [Vector(p) for p in pts]
         total = sum((pts[i + 1] - pts[i]).length for i in range(len(pts) - 1))
         dur = max(2, int(round(total / speed * C.FPS)))
@@ -796,9 +797,10 @@ class Erfasser(Robot):
             self.place(f, b, yaw, interp="LINEAR" if i < len(pts) - 2 else None, hold=False)
         f1 = f0 + dur
         self.pose(f0 + 6, {"body": (lean, 0, 0)})
-        self.pose(f1 - 4, {"body": (lean, 0, 0)})
-        self.pose(f1 + 6, {"body": (-lean * 0.6, 0, 0)})
-        self.pose(f1 + 14, {"body": (0, 0, 0)})
+        if settle:
+            self.pose(f1 - 4, {"body": (lean, 0, 0)})
+            self.pose(f1 + 6, {"body": (-lean * 0.6, 0, 0)})
+            self.pose(f1 + 14, {"body": (0, 0, 0)})
         # wheel spin: angle = distance / radius
         pb = self.rig.pose.bones["wheel"]
         fc = None

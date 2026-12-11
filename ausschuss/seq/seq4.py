@@ -326,7 +326,15 @@ def build(ctx, F):
     e.pose(tgo, "net_up")
     tstep = e.roll(tgo, [e.pos_at(tgo), V((3.2, 6.7, 0)), V((6.0, 4.6, 0))], speed=2.2, lean=6)
     e.place(tstep + 2, V((6.0, 4.6, 0)), 180)
-    e.place(tstep + 8, V((6.0, 3.2, 0.78)), 180)
+    # hop up onto the step: dip, arc, settle
+    e.place(tstep + 5, V((6.0, 4.6, 0)), 180)
+    e.bone_scale(tstep + 2, "body", (1, 1, 1))
+    e.bone_scale(tstep + 5, "body", (1.08, 1.08, 0.86))
+    e.bone_scale(tstep + 7, "body", (0.95, 0.95, 1.08))
+    A.arc(e.rig, tstep + 5, tstep + 12, V((6.0, 4.6, 0)), V((6.0, 3.2, 0.78)), height=0.35)
+    e.bone_scale(tstep + 12, "body", (1.06, 1.06, 0.9))
+    e.bone_scale(tstep + 15, "body", (1, 1, 1))
+    tstep += 4
     A.event(tstep + 8, "clank")
     con_r = A.attach_to(e.rig, tr["root"], tstep + 9, name="ride_s4")
     tl = tstep + 16

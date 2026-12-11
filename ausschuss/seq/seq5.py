@@ -207,7 +207,7 @@ def build(ctx, F):
     f.blink(T(10.5))
     # ------------------------------------------------------------------ 5.1 exterior: Hedda slips through the hole
     hole = dep["hole"]
-    h.cut(F, Dd(-12, -3), -60)
+    h.cut(F, Dd(-12, -3), math.degrees(A.yaw_towards(Dd(-6, -1.8) - Dd(-12, -3))))  # facing her way in
     h.pose(F, "stand")
     h.face(F, "angry")
     for d in ctx.decal_hedda:
@@ -507,10 +507,15 @@ def build(ctx, F):
     A.detach(h.rig, con_hc, tu + 4)
     hp = h.pos_at(tu + 4)
     hfloor = Hd(5.0, -2.0)  # clear of the cage doors and the control platform
-    A.arc(h.rig, tu + 6, tu + 22, hp, hfloor, height=2.1)  # up and out over the cage wall (the lid is open)
+    # up and out over the cage wall (the lid is open); she turns towards the platform during the whole jump
+    yaw_end = math.degrees(A.yaw_towards(V((plat.x, plat.y)) - V((hfloor.x, hfloor.y))))
+    y0 = math.radians(h.yaw_at(tu + 4))
+    h.rig.rotation_euler = (0, 0, y0)
+    A.arc(h.rig, tu + 6, tu + 22, hp, hfloor, height=2.1,
+          spin=(0, 0, A.wrap_angle_near(math.radians(yaw_end), y0) - y0))
     h.pose(tu + 20, "stand")
     h.face(tu + 20, "happy")
-    h.place(tu + 22, hfloor, math.degrees(A.yaw_towards(V((plat.x, plat.y)) - V((hfloor.x, hfloor.y)))))
+    h.place(tu + 22, hfloor, yaw_end)
     # Erfasser jumps down from the catwalk and charges
     tE = t_jam + 44  # the burst gets its moment before he leaps
     e.hold_all(tE - 1)

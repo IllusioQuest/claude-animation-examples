@@ -256,8 +256,9 @@ def build(ctx, F):
     rm = Matrix.Rotation(math.radians(yaw_eb), 3, "Z")
     E3 = bpos - rm @ off
     E3.z = 0.0
-    tin = e.roll(hit + 16, [E2, E3], speed=1.2, lean=5)
-    e.place(tin + 1, E3, yaw_eb)
+    # he arrives with time to square up to Bello; the slam pose owns the body bone, so no roll settle
+    tin = e.roll(hit + 16, [E2, E3], speed=1.5, lean=5, settle=False)
+    e.place(min(tin + 5, tn2 + 12), E3, yaw_eb)
     e.pose(tn2, "net_ready")
     e.net_bag(tn2 - 1, False)
     e.net_bag(tn2 + 6, True)  # the bag flops over the ring on the way up
@@ -274,8 +275,8 @@ def build(ctx, F):
         b.pose(tcatch + 3 + k * 4, {"body": (0, 0, 12 if k % 2 else -12), "neck": (30, 0, 0)})
     # flick and lift: the bag turns over, Bello drops into it and dangles under the ring
     tl = tcatch + 16
-    e.pose(tl, "net_throw")
-    e.pose(tl + 12, "net_up")
+    e.pose(tl, "net_throw", interp="BEZIER")  # a heave that accelerates and brakes, not a constant sweep
+    e.pose(tl + 12, "net_up", interp="BEZIER")
     e.net_bag(tl + 2, True)
     e.net_bag(tl + 7, False)
     A.event(tl + 4, "whoosh_small")
@@ -285,6 +286,11 @@ def build(ctx, F):
     b.pose(tl + 8, {"body": (0, 0, 0), "neck": (-30, 0, 0), "head": (-10, 0, 0), "fl_L": (-40, 0, 0),
                     "fl_R": (-40, 0, 0), "bl_L": (40, 0, 0), "bl_R": (40, 0, 0)})
     b.glow(tl + 8, 1.0, "bulb")
+    # the heave stops at the top, Bello does not: he bounces in the bag and settles
+    b.place(tl + 12, bpos + V((0, 0, sink)))
+    b.place(tl + 15, bpos + V((0, 0, sink + 0.1)))
+    b.place(tl + 19, bpos + V((0, 0, sink - 0.05)))
+    b.place(tl + 23, bpos + V((0, 0, sink)))
     # carry to the hopper, net held up
     tc = tl + 18
     e.pose(tc, "net_up")
@@ -350,7 +356,15 @@ def build(ctx, F):
     tback = tp + 30
     tb2 = e.roll(tback, [(6.0, 7.5, 0), (6.0, 6.9, 0)], speed=1.0, lean=3)
     e.place(tb2 + 2, (6, 6.9, 0), 180)
-    e.place(tb2 + 8, (6, 6.2, 0.78), 180)
+    # a hop up onto the step: dip, ballistic arc, settle (not a lift on rails)
+    e.place(tb2 + 4, (6, 6.9, 0), 180)
+    e.bone_scale(tb2 + 1, "body", (1, 1, 1))
+    e.bone_scale(tb2 + 4, "body", (1.08, 1.08, 0.86))
+    e.bone_scale(tb2 + 6, "body", (0.95, 0.95, 1.08))
+    A.arc(e.rig, tb2 + 4, tb2 + 10, (6, 6.9, 0), (6, 6.2, 0.78), height=0.3)
+    e.bone_scale(tb2 + 10, "body", (1.06, 1.06, 0.9))
+    e.bone_scale(tb2 + 13, "body", (1, 1, 1))
+    tb2 += 2
     A.event(tb2 + 8, "clank")
     e.pose(tb2 + 8, "stand")
     con_e2 = A.attach_to(e.rig, tr["root"], tb2 + 9, name="ride2")
