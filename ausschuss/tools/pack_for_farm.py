@@ -66,6 +66,22 @@ if film:
     film.render.use_file_extension = True
     print("FILM", film.render.resolution_x, film.render.resolution_y, film.render.resolution_percentage, "%",
           film.eevee.taa_render_samples, "samples ->", film.render.filepath)
+# every scene needs an active camera: farm preflights refuse a scene without one. FILM only plays its
+# sequencer strips (with strips present Blender renders the sequencer, not the camera), so it gets a
+# placeholder; the sequence scenes switch cameras with markers and get their first marker camera.
+for s_ in bpy.data.scenes:
+    if s_.camera is not None:
+        continue
+    if s_ == film:
+        cd = bpy.data.cameras.new("FILM_placeholder_cam")
+        co = bpy.data.objects.new("FILM_placeholder_cam", cd)
+        s_.collection.objects.link(co)
+        s_.camera = co
+    else:
+        mk = sorted((m for m in s_.timeline_markers if m.camera), key=lambda m: m.frame)
+        if mk:
+            s_.camera = mk[0].camera
+    print("camera", s_.name, s_.camera.name if s_.camera else None)
 # pack images, fonts, sounds, ...; then list anything that still points outside the file
 bpy.ops.file.pack_all()
 external = []
