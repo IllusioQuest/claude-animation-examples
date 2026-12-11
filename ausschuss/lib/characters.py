@@ -174,7 +174,16 @@ class Human(A.Actor):
         pose["head"] = (-lean * 0.8, 3 * math.cos(tw), 0)
         pose["hips"] = (0, 0, 3 * math.cos(tw) if kind != 3 else 8 * math.cos(tw))
         self.pose(f, pose)
-        z = -bob * math.cos(2 * tw) - (0.12 if kind == 2 else 0)
+        if kind == 2:
+            # the sneak is crouched with straight-ish legs swinging far: a fixed lowered hip put the stance foot
+            # 10 cm into the ground. Instead the hip follows the lower foot (measured on the rig, fitted per
+            # phase, scaled to leg length and stride): down on the contact, up on the passing position
+            g = (0.0795 + 0.038 * math.cos(2 * tw) + 0.0577 * math.sin(2 * tw) - 0.0154 * math.cos(4 * tw)
+                 + 0.0163 * math.sin(4 * tw) - 0.012 * math.cos(6 * tw) + 0.006 * math.sin(6 * tw))
+            k = min(1.6, max(0.4, (A_ / 30.0) ** 2))
+            z = -k * (g - 0.021) * self.leg_len() / 0.77
+        else:
+            z = -bob * math.cos(2 * tw)
         self.bone_loc(f, "root", (0, 0, z / self.h))
 
     def tap_twice(self, f, side="R"):

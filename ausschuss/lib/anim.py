@@ -384,8 +384,9 @@ class Actor:
         # limb cycle
         steps = max(1, int(round(total / stride)))
         fpstep = dur / steps
+        halves = (0, 0.25, 0.5, 0.75) if style == "sneak" else (0, 0.5)  # the sneak's hip follows the feet
         for s in range(steps + 1):
-            for half in (0, 0.5):
+            for half in halves:
                 fr = f0 + (s + half) * fpstep
                 if fr > f1:
                     break
