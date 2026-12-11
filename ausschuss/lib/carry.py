@@ -28,8 +28,10 @@ import anim as A
 
 # 1. base hold, solved by IK (her chest space: x = her left, y = up the spine, z = forward); the actor mirrors
 # Y/Z of the _R bones
-CLUTCH = {"upper_arm_L": (35, -3, -1), "forearm_L": (63, 26, -5), "hand_L": (-6, 0, -22),
-          "upper_arm_R": (32, 5, 2), "forearm_R": (44, 21, 2), "hand_R": (3, 0, -25)}
+CLUTCH = {"upper_arm_L": (63, -7, 2), "forearm_L": (23, 48, -11), "hand_L": (28, 2, -40),
+          "upper_arm_R": (44, 0, 2), "forearm_R": (21, -11, -16), "hand_R": (6, 5, -36)}
+# (contacts placed on the surface of his round body - wrists ~4 cm off it, fingers along it - and solved
+# with his body and head as obstacles, so neither forearm passes through him)
 BODY_AT = Vector((0.02, -0.10, 0.33))   # Funke's body centre in her chest space: high, pressed to her chest
 BODY_H = 0.3214                         # his body centre above his origin (feet)
 ROT = (-90.0, 0.0, 6.0)                 # upright, facing forward, tilted a little (asymmetry)
