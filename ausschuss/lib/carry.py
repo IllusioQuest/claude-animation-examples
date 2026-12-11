@@ -169,15 +169,50 @@ def apply(ctx, actor, robot, f0, f1, run=False):
             if fcv and fcv.evaluate(f0 + 1) > 0.5:
                 con_c = c
     pre = con_c.inverse_matrix.inverted() if con_c else chest[f0]
-    for f in range(f0, f1 + 1):
-        d = offs[f]
-        tilt = Euler((d.z * 4.0, 0.0, -d.x * 3.0), "XYZ").to_matrix().to_4x4()  # he rocks a little with it
-        basis = pre @ Matrix.Translation(origin_at() + d) @ R0 @ tilt
-        loc, rot, _ = basis.decompose()
-        ob.location = loc
-        ob.rotation_euler = rot.to_euler("XYZ", ob.rotation_euler)
-        ob.keyframe_insert("location", frame=f)
-        ob.keyframe_insert("rotation_euler", frame=f)
+
+    def key_funke(press):
+        for f in range(f0, f1 + 1):
+            d = offs[f]
+            tilt = Euler((d.z * 4.0, 0.0, -d.x * 3.0), "XYZ").to_matrix().to_4x4()  # he rocks a little with it
+            basis = pre @ Matrix.Translation(origin_at() + d + press) @ R0 @ tilt
+            loc, rot, _ = basis.decompose()
+            ob.location = loc
+            ob.rotation_euler = rot.to_euler("XYZ", ob.rotation_euler)
+            ob.keyframe_insert("location", frame=f)
+            ob.keyframe_insert("rotation_euler", frame=f)
+
+    # pressed against her: move him back (towards her, along -z of her chest) until his back lies on her coat,
+    # measured on the real meshes over the range (her coat and posture differ between scenes)
+    from mathutils.bvhtree import BVHTree
+    coat = ["Hedda_torso", "Hedda_lapel1", "Hedda_lapel-1", "Hedda_belt", "Hedda_scarfknot", "Hedda_collar",
+            "Hedda_skirt", "Hedda_pouch"]
+    sc_ = bpy.context.scene
+    press = Vector()
+    for it in range(3):
+        key_funke(press)
+        gaps = []
+        for f in range(f0 + 2, f1 - 2, max(6, (f1 - f0) // 10)):
+            sc_.frame_set(f)
+            dg = bpy.context.evaluated_depsgraph_get()
+            verts, tris = [], []
+            for nm in coat:
+                o_ = bpy.data.objects.get(nm)
+                if o_ is None or o_.hide_render:
+                    continue
+                e = o_.evaluated_get(dg); me = e.to_mesh(); base = len(verts)
+                verts += [e.matrix_world @ v.co for v in me.vertices]
+                tris += [[base + i for i in p_.vertices] for p_ in me.polygons]
+                e.to_mesh_clear()
+            tree = BVHTree.FromPolygons(verts, tris)
+            e = bpy.data.objects["Funke_body"].evaluated_get(dg); me = e.to_mesh()
+            gaps.append(min(tree.find_nearest(e.matrix_world @ v.co)[3] for v in me.vertices[::2]))
+            e.to_mesh_clear()
+        g = sorted(gaps)[len(gaps) // 2]  # median over the range: lies on her most of the time
+        print("carry press", f0, it, round(g, 3), [round(x, 3) for x in gaps])
+        if g < 0.006:
+            break
+        press = press + Vector((0, 0, -(g - 0.003)))
+    key_funke(press)
     # 5. hands: IK targets at the base-hold wrists, riding along with his offset; poles out and back
     sc = bpy.context.scene
     sc.frame_set(f0)
