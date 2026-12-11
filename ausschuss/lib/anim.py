@@ -133,6 +133,25 @@ ROBOT_CARRIED = {"leg_L": (30, 0, 6), "leg_R": (30, 0, 6), "foot_L": (-20, 0, 0)
                  "arm_L": (-55, 0, -35), "arm_R": (-55, 0, -35), "fore_L": (45, 0, 0), "fore_R": (45, 0, 0)}
 
 
+def add_rot_delta(actor, bone, delta, f0, f1, ramp=6):
+    """Add a rotation offset (degrees) to a bone's own keys over f0..f1, eased in/out over `ramp` frames."""
+    act = actor.rig.animation_data.action
+    path = f'pose.bones["{bone}"].rotation_euler'
+    for i, d in enumerate(delta):
+        if not d:
+            continue
+        fc = act.fcurves.find(path, index=i) or act.fcurves.new(path, index=i, action_group=bone)
+        for fr in (f0 - ramp, f0, f1, f1 + ramp):
+            fc.keyframe_points.insert(fr, fc.evaluate(fr))
+        r = math.radians(d)
+        for kp in fc.keyframe_points:
+            if f0 <= kp.co.x <= f1:
+                kp.co.y += r
+                kp.handle_left.y += r
+                kp.handle_right.y += r
+        fc.update()
+
+
 def _replace_keys(actor, pose_, f0, f1, step):
     act = actor.rig.animation_data.action
     names = [f'pose.bones["{b}"]' for b in pose_]
@@ -160,8 +179,12 @@ def carry_arms(actor, f0, f1, step=6, robot=None, bob=False):
 
 
 def carry_place(actor, robot, f):
-    """Key the robot at frame f exactly in the carry spot (CARRY_AT / CARRY_ROT in her chest space).
-    Attach him to her chest at f afterwards (attach_to keeps this placement)."""
+    """Key the robot at frame f in the carry hold (lib/carry.py). Attach him to her chest at f afterwards."""
+    import carry
+    return carry.place(actor, robot, f)
+
+
+def _old_carry_place(actor, robot, f):
     from mathutils import Matrix, Euler
     cm = world_matrix_at(actor.rig, f, "chest")
     m = Matrix.Translation(CARRY_AT) @ Euler([math.radians(a) for a in CARRY_ROT], "XYZ").to_matrix().to_4x4()
