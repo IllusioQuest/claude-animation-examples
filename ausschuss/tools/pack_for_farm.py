@@ -3,7 +3,7 @@ itself (no blendcache folder), every external file packed. The original file is 
 
     blender -b ausschuss.blend --python tools/pack_for_farm.py [-- out.blend]
 
-The farm renders the scene "FILM" (frames 1-6762, 24 fps); its sequencer strips pull in the six
+The farm renders the scene "FILM" (frames 1-6857, 24 fps); its sequencer strips pull in the six
 sequence scenes. The soundtrack is packed into the file as a sound strip in FILM (sound/soundtrack.wav or .ogg).
 """
 import os

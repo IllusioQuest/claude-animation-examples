@@ -1,6 +1,6 @@
 {
 "fps": 24,
-"end": 6864,
+"end": 6857,
 "bounds": {
 "1": [
 1,
@@ -16,15 +16,15 @@
 ],
 "4": [
 3485,
-4435
+4439
 ],
 "5": [
-4436,
-5852
+4440,
+5839
 ],
 "6": [
-5853,
-6864
+5840,
+6857
 ]
 },
 "events": [
@@ -585,7 +585,7 @@
 {
 "frame": 706,
 "kind": "unicycle",
-"dur": 24,
+"dur": 20,
 "seq": 1
 },
 {
@@ -647,7 +647,7 @@
 "seq": 1
 },
 {
-"frame": 927,
+"frame": 929,
 "kind": "clank",
 "seq": 1
 },
@@ -2463,28 +2463,28 @@
 "seq": 4
 },
 {
-"frame": 4265,
+"frame": 4269,
 "kind": "clank",
 "seq": 4
 },
 {
-"frame": 4273,
+"frame": 4277,
 "kind": "truck",
 "dur": 132,
 "seq": 4
 },
 {
-"frame": 4267,
+"frame": 4271,
 "kind": "engine_rev",
 "seq": 4
 },
 {
-"frame": 4386,
+"frame": 4390,
 "kind": "click",
 "seq": 4
 },
 {
-"frame": 4411,
+"frame": 4415,
 "kind": "wind",
 "seq": 4
 },
@@ -2525,83 +2525,93 @@
 "seq": 4
 },
 {
-"frame": 5245,
+"frame": 5249,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 5185,
+"frame": 5189,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 5125,
+"frame": 5129,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 5065,
+"frame": 5069,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 5004,
+"frame": 5008,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 4944,
+"frame": 4948,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 4884,
+"frame": 4888,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 4824,
+"frame": 4828,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 4764,
+"frame": 4768,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 4704,
+"frame": 4708,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 4644,
+"frame": 4648,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 4584,
+"frame": 4588,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 4524,
+"frame": 4528,
 "kind": "press_slam",
 "seq": 5
 },
 {
-"frame": 5300,
+"frame": 5304,
 "kind": "press_jam",
 "seq": 5
 },
 {
-"frame": 5306,
+"frame": 5310,
 "kind": "alarm",
 "dur": 258,
 "seq": 5
 },
 {
-"frame": 5312,
+"frame": 5316,
+"kind": "cage_pop",
+"seq": 5
+},
+{
+"frame": 5317,
+"kind": "cage_pop",
+"seq": 5
+},
+{
+"frame": 5306,
 "kind": "cage_pop",
 "seq": 5
 },
@@ -2611,951 +2621,948 @@
 "seq": 5
 },
 {
-"frame": 5302,
-"kind": "cage_pop",
-"seq": 5
-},
-{
 "frame": 5309,
 "kind": "cage_pop",
 "seq": 5
 },
 {
-"frame": 5305,
-"kind": "cage_pop",
-"seq": 5
-},
-{
-"frame": 4442,
+"frame": 4446,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4450,
+"frame": 4454,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4459,
+"frame": 4463,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4467,
+"frame": 4471,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4476,
+"frame": 4480,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4484,
+"frame": 4488,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4492,
+"frame": 4496,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4501,
+"frame": 4505,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4509,
+"frame": 4513,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4517,
+"frame": 4521,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4526,
+"frame": 4530,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4534,
+"frame": 4538,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4543,
+"frame": 4547,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4551,
+"frame": 4555,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4559,
+"frame": 4563,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4568,
+"frame": 4572,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4576,
+"frame": 4580,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4584,
+"frame": 4588,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4593,
+"frame": 4597,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4601,
+"frame": 4605,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4610,
+"frame": 4614,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4618,
+"frame": 4622,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4736,
+"frame": 4740,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4743,
+"frame": 4747,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4751,
+"frame": 4755,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4758,
+"frame": 4762,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4766,
+"frame": 4770,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4773,
+"frame": 4777,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4781,
+"frame": 4785,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4788,
+"frame": 4792,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4796,
+"frame": 4800,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4803,
+"frame": 4807,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4810,
+"frame": 4814,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4818,
+"frame": 4822,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4825,
+"frame": 4829,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4833,
+"frame": 4837,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4840,
+"frame": 4844,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4848,
+"frame": 4852,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4855,
+"frame": 4859,
 "kind": "step",
 "who": "Hedda",
 "style": "sneak",
 "seq": 5
 },
 {
-"frame": 4772,
+"frame": 4776,
 "kind": "unicycle",
 "dur": 142,
 "seq": 5
 },
 {
-"frame": 4918,
+"frame": 4922,
 "kind": "whoosh",
 "seq": 5
 },
 {
-"frame": 4922,
+"frame": 4926,
 "kind": "net_catch",
 "seq": 5
 },
 {
-"frame": 4932,
+"frame": 4936,
 "kind": "struggle",
 "seq": 5
 },
 {
-"frame": 4967,
+"frame": 4971,
 "kind": "stamp",
 "seq": 5
 },
 {
-"frame": 4987,
+"frame": 4991,
 "kind": "struggle",
 "seq": 5
 },
 {
-"frame": 4995,
+"frame": 4999,
 "kind": "unicycle",
 "dur": 113,
 "seq": 5
 },
 {
-"frame": 5144,
+"frame": 5148,
 "kind": "thud",
 "seq": 5
 },
 {
-"frame": 5149,
+"frame": 5153,
 "kind": "cage_slam",
 "seq": 5
 },
 {
-"frame": 5198,
+"frame": 5202,
 "kind": "determined",
 "seq": 5
 },
 {
-"frame": 5216,
+"frame": 5220,
 "kind": "squeeze",
 "seq": 5
 },
 {
-"frame": 5224,
+"frame": 5228,
 "kind": "pop",
 "seq": 5
 },
 {
-"frame": 5250,
+"frame": 5254,
 "kind": "land_spring",
 "seq": 5
 },
 {
-"frame": 5260,
+"frame": 5264,
 "kind": "ping",
 "seq": 5
 },
 {
-"frame": 5280,
+"frame": 5284,
 "kind": "knock_metal",
 "seq": 5
 },
 {
-"frame": 5294,
+"frame": 5298,
 "kind": "knock_metal",
 "seq": 5
 },
 {
-"frame": 5330,
+"frame": 5334,
 "kind": "jukebox_start",
 "beat": 12,
 "seq": 5
 },
 {
-"frame": 5324,
+"frame": 5328,
 "kind": "vacuum_zoom",
 "dur": 150,
 "seq": 5
 },
 {
-"frame": 5360,
+"frame": 5364,
 "kind": "heavy_land",
 "seq": 5
 },
 {
-"frame": 5368,
+"frame": 5372,
 "kind": "unicycle",
 "dur": 9,
 "seq": 5
 },
 {
-"frame": 5377,
+"frame": 5381,
 "kind": "bonk",
 "seq": 5
 },
 {
-"frame": 5387,
+"frame": 5391,
 "kind": "net_catch",
 "seq": 5
 },
 {
-"frame": 5398,
+"frame": 5402,
 "kind": "stamp",
 "seq": 5
 },
 {
-"frame": 5409,
+"frame": 5413,
 "kind": "verdict_buzz",
 "seq": 5
 },
 {
-"frame": 5439,
+"frame": 5443,
 "kind": "unicycle",
-"dur": 48,
+"dur": 31,
 "seq": 5
 },
 {
-"frame": 5507,
+"frame": 5496,
 "kind": "heavy_land",
 "seq": 5
 },
 {
-"frame": 5521,
+"frame": 5508,
 "kind": "cage_slam",
 "seq": 5
 },
 {
-"frame": 5413,
+"frame": 5417,
 "kind": "land_spring",
 "seq": 5
 },
 {
-"frame": 5350,
+"frame": 5354,
 "kind": "clunk_land",
 "seq": 5
 },
 {
-"frame": 5350,
+"frame": 5354,
 "kind": "clunk_land",
 "seq": 5
 },
 {
-"frame": 5350,
+"frame": 5354,
 "kind": "clunk_land",
 "seq": 5
 },
 {
-"frame": 5350,
+"frame": 5354,
 "kind": "clunk_land",
 "seq": 5
 },
 {
-"frame": 5350,
+"frame": 5354,
 "kind": "clunk_land",
 "seq": 5
 },
 {
-"frame": 5350,
+"frame": 5354,
 "kind": "clunk_land",
 "seq": 5
 },
 {
-"frame": 5350,
+"frame": 5354,
 "kind": "clunk_land",
 "seq": 5
 },
 {
-"frame": 5350,
+"frame": 5354,
 "kind": "clunk_land",
 "seq": 5
 },
 {
-"frame": 5350,
+"frame": 5354,
 "kind": "clunk_land",
 "seq": 5
 },
 {
-"frame": 5557,
+"frame": 5544,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5563,
+"frame": 5550,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5568,
+"frame": 5555,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5574,
+"frame": 5561,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5579,
+"frame": 5566,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5585,
+"frame": 5572,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5590,
+"frame": 5577,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5596,
+"frame": 5583,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5601,
+"frame": 5588,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5607,
+"frame": 5594,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5612,
+"frame": 5599,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5618,
+"frame": 5605,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5624,
+"frame": 5611,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5629,
+"frame": 5616,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5635,
+"frame": 5622,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5640,
+"frame": 5627,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5646,
+"frame": 5633,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5651,
+"frame": 5638,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5657,
+"frame": 5644,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5662,
+"frame": 5649,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5668,
+"frame": 5655,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5673,
+"frame": 5660,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5679,
+"frame": 5666,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5685,
+"frame": 5672,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5690,
+"frame": 5677,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5696,
+"frame": 5683,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5701,
+"frame": 5688,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5707,
+"frame": 5694,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5712,
+"frame": 5699,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5718,
+"frame": 5705,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5723,
+"frame": 5710,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5729,
+"frame": 5716,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5734,
+"frame": 5721,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5740,
+"frame": 5727,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5746,
+"frame": 5733,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5752,
+"frame": 5738,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5757,
+"frame": 5744,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5762,
+"frame": 5750,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5768,
+"frame": 5755,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5774,
+"frame": 5760,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5779,
+"frame": 5766,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5784,
+"frame": 5772,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5790,
+"frame": 5777,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5796,
+"frame": 5782,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5801,
+"frame": 5788,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5806,
+"frame": 5794,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5812,
+"frame": 5799,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5818,
+"frame": 5804,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5823,
+"frame": 5810,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5828,
+"frame": 5816,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5834,
+"frame": 5821,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5840,
+"frame": 5826,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5845,
+"frame": 5832,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5850,
+"frame": 5838,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5856,
+"frame": 5843,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5862,
+"frame": 5848,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5867,
+"frame": 5854,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5872,
+"frame": 5860,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5878,
+"frame": 5865,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5884,
+"frame": 5870,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 5889,
+"frame": 5876,
 "kind": "step",
 "who": "Hedda",
 "style": "run",
 "seq": 5
 },
 {
-"frame": 4934,
+"frame": 4938,
 "kind": "scan_lock",
 "seq": 5
 },
 {
-"frame": 4934,
+"frame": 4938,
 "kind": "hud_tick",
 "seq": 5
 },
 {
-"frame": 4939,
+"frame": 4943,
 "kind": "hud_tick",
 "seq": 5
 },
 {
-"frame": 4944,
+"frame": 4948,
 "kind": "hud_tick",
 "seq": 5
 },
 {
-"frame": 4949,
+"frame": 4953,
 "kind": "verdict_buzz",
 "seq": 5
 },
 {
-"frame": 4928,
+"frame": 4932,
 "kind": "pov_in",
 "dur": 36,
 "seq": 5
 },
 {
-"frame": 5855,
+"frame": 5842,
 "kind": "step",
 "who": "Hedda",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 5868,
+"frame": 5856,
+"kind": "step",
+"who": "Hedda",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 5869,
 "kind": "step",
 "who": "Hedda",
 "style": "walk",
@@ -3576,14 +3583,14 @@
 "seq": 6
 },
 {
-"frame": 5909,
+"frame": 5910,
 "kind": "step",
 "who": "Hedda",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 5922,
+"frame": 5923,
 "kind": "step",
 "who": "Hedda",
 "style": "walk",
@@ -3604,254 +3611,268 @@
 "seq": 6
 },
 {
-"frame": 5963,
-"kind": "step",
-"who": "Hedda",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 5959,
+"frame": 5946,
 "kind": "ruin_reveal",
 "seq": 6
 },
 {
-"frame": 6153,
+"frame": 6140,
 "kind": "step",
 "who": "Hedda",
 "style": "shuffle",
 "seq": 6
 },
 {
-"frame": 6167,
+"frame": 6154,
 "kind": "step",
 "who": "Hedda",
 "style": "shuffle",
 "seq": 6
 },
 {
-"frame": 6182,
+"frame": 6169,
 "kind": "step",
 "who": "Hedda",
 "style": "shuffle",
 "seq": 6
 },
 {
-"frame": 6196,
+"frame": 6183,
 "kind": "step",
 "who": "Hedda",
 "style": "shuffle",
 "seq": 6
 },
 {
-"frame": 6210,
+"frame": 6197,
 "kind": "step",
 "who": "Hedda",
 "style": "shuffle",
 "seq": 6
 },
 {
-"frame": 6225,
+"frame": 6212,
 "kind": "step",
 "who": "Hedda",
 "style": "shuffle",
 "seq": 6
 },
 {
-"frame": 6239,
+"frame": 6226,
 "kind": "step",
 "who": "Hedda",
 "style": "shuffle",
 "seq": 6
 },
 {
-"frame": 6257,
+"frame": 6244,
 "kind": "sigh",
 "seq": 6
 },
 {
-"frame": 5853,
+"frame": 5840,
 "kind": "dawn_wind",
 "dur": 192,
 "seq": 6
 },
 {
-"frame": 6267,
+"frame": 6254,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6271,
+"frame": 6258,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6274,
+"frame": 6261,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6278,
+"frame": 6265,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6282,
+"frame": 6269,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6285,
+"frame": 6272,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6289,
+"frame": 6276,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6292,
+"frame": 6280,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6296,
+"frame": 6283,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6300,
+"frame": 6287,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6303,
+"frame": 6290,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6307,
+"frame": 6294,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6311,
+"frame": 6298,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6314,
+"frame": 6301,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6318,
+"frame": 6305,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6322,
+"frame": 6309,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6325,
+"frame": 6312,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6329,
+"frame": 6316,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6333,
+"frame": 6320,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6336,
+"frame": 6323,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6340,
+"frame": 6327,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6344,
+"frame": 6330,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6347,
+"frame": 6334,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6351,
+"frame": 6338,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6354,
+"frame": 6341,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6358,
+"frame": 6345,
+"kind": "step",
+"who": "Funke",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6349,
+"kind": "step",
+"who": "Funke",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6352,
+"kind": "step",
+"who": "Funke",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6356,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
@@ -3859,750 +3880,653 @@
 },
 {
 "frame": 6362,
-"kind": "step",
-"who": "Funke",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6365,
-"kind": "step",
-"who": "Funke",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6369,
-"kind": "step",
-"who": "Funke",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6375,
 "kind": "metal_scrape",
 "seq": 6
 },
 {
-"frame": 6381,
+"frame": 6368,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6386,
+"frame": 6374,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6392,
+"frame": 6379,
 "kind": "step",
 "who": "Funke",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6381,
+"frame": 6368,
 "kind": "drag_metal",
 "dur": 11,
 "seq": 6
 },
 {
-"frame": 6409,
+"frame": 6396,
 "kind": "knock_soft",
 "seq": 6
 },
 {
-"frame": 6416,
+"frame": 6403,
 "kind": "knock_soft",
 "seq": 6
 },
 {
-"frame": 6446,
+"frame": 6433,
 "kind": "warm_chord",
 "seq": 6
 },
 {
-"frame": 6456,
+"frame": 6443,
 "kind": "jukebox_soft",
 "beat": 12,
 "seq": 6
 },
 {
-"frame": 6546,
+"frame": 6533,
 "kind": "laugh",
 "seq": 6
 },
 {
-"frame": 6477,
+"frame": 6464,
 "kind": "step",
 "who": "Vendor",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6488,
+"frame": 6475,
 "kind": "step",
 "who": "Vendor",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6487,
+"kind": "step",
+"who": "Vendor",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6498,
+"kind": "step",
+"who": "Vendor",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6510,
+"kind": "step",
+"who": "Vendor",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6521,
+"kind": "step",
+"who": "Vendor",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6532,
+"kind": "step",
+"who": "Vendor",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6544,
+"kind": "step",
+"who": "Vendor",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6555,
+"kind": "step",
+"who": "Vendor",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6478,
+"kind": "step",
+"who": "Woman1",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6489,
+"kind": "step",
+"who": "Woman1",
 "style": "walk",
 "seq": 6
 },
 {
 "frame": 6500,
 "kind": "step",
-"who": "Vendor",
+"who": "Woman1",
 "style": "walk",
 "seq": 6
 },
 {
 "frame": 6511,
 "kind": "step",
-"who": "Vendor",
+"who": "Woman1",
 "style": "walk",
 "seq": 6
 },
 {
 "frame": 6522,
 "kind": "step",
-"who": "Vendor",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6534,
-"kind": "step",
-"who": "Vendor",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6545,
-"kind": "step",
-"who": "Vendor",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6557,
-"kind": "step",
-"who": "Vendor",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6568,
-"kind": "step",
-"who": "Vendor",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6491,
-"kind": "step",
 "who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6502,
-"kind": "step",
-"who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6513,
-"kind": "step",
-"who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6524,
-"kind": "step",
-"who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6535,
-"kind": "step",
-"who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6546,
-"kind": "step",
-"who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6557,
-"kind": "step",
-"who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6568,
-"kind": "step",
-"who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6579,
-"kind": "step",
-"who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6590,
-"kind": "step",
-"who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6601,
-"kind": "step",
-"who": "Woman1",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6505,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6517,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6528,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6540,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6552,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6563,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6575,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6586,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6598,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6610,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6621,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6633,
-"kind": "step",
-"who": "OldMan",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6519,
-"kind": "step",
-"who": "Man2",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6530,
-"kind": "step",
-"who": "Man2",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6542,
-"kind": "step",
-"who": "Man2",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6553,
-"kind": "step",
-"who": "Man2",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6564,
-"kind": "step",
-"who": "Man2",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6576,
-"kind": "step",
-"who": "Man2",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6587,
-"kind": "step",
-"who": "Man2",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6599,
-"kind": "step",
-"who": "Man2",
-"style": "walk",
-"seq": 6
-},
-{
-"frame": 6610,
-"kind": "step",
-"who": "Man2",
 "style": "walk",
 "seq": 6
 },
 {
 "frame": 6533,
 "kind": "step",
-"who": "Kid1",
-"style": "run",
+"who": "Woman1",
+"style": "walk",
 "seq": 6
 },
 {
-"frame": 6541,
+"frame": 6544,
 "kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6550,
-"kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6558,
-"kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6567,
-"kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6575,
-"kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6584,
-"kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6592,
-"kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6601,
-"kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6609,
-"kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6618,
-"kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6626,
-"kind": "step",
-"who": "Kid1",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6547,
-"kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "Woman1",
+"style": "walk",
 "seq": 6
 },
 {
 "frame": 6555,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "Woman1",
+"style": "walk",
 "seq": 6
 },
 {
-"frame": 6562,
+"frame": 6566,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6570,
-"kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "Woman1",
+"style": "walk",
 "seq": 6
 },
 {
 "frame": 6577,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "Woman1",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6588,
+"kind": "step",
+"who": "Woman1",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6492,
+"kind": "step",
+"who": "OldMan",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6504,
+"kind": "step",
+"who": "OldMan",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6515,
+"kind": "step",
+"who": "OldMan",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6527,
+"kind": "step",
+"who": "OldMan",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6539,
+"kind": "step",
+"who": "OldMan",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6550,
+"kind": "step",
+"who": "OldMan",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6562,
+"kind": "step",
+"who": "OldMan",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6573,
+"kind": "step",
+"who": "OldMan",
+"style": "walk",
 "seq": 6
 },
 {
 "frame": 6585,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "OldMan",
+"style": "walk",
 "seq": 6
 },
 {
-"frame": 6593,
+"frame": 6597,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
-"seq": 6
-},
-{
-"frame": 6600,
-"kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "OldMan",
+"style": "walk",
 "seq": 6
 },
 {
 "frame": 6608,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "OldMan",
+"style": "walk",
 "seq": 6
 },
 {
-"frame": 6616,
+"frame": 6620,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "OldMan",
+"style": "walk",
 "seq": 6
 },
 {
-"frame": 6623,
+"frame": 6506,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "Man2",
+"style": "walk",
 "seq": 6
 },
 {
-"frame": 6631,
+"frame": 6517,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "Man2",
+"style": "walk",
 "seq": 6
 },
 {
-"frame": 6638,
+"frame": 6529,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "Man2",
+"style": "walk",
 "seq": 6
 },
 {
-"frame": 6646,
+"frame": 6540,
 "kind": "step",
-"who": "Kid2",
-"style": "run",
+"who": "Man2",
+"style": "walk",
 "seq": 6
 },
 {
-"frame": 6516,
-"kind": "laugh",
-"seq": 6
-},
-{
-"frame": 6568,
+"frame": 6552,
 "kind": "step",
-"who": "Hedda",
+"who": "Man2",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6563,
+"kind": "step",
+"who": "Man2",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6574,
+"kind": "step",
+"who": "Man2",
 "style": "walk",
 "seq": 6
 },
 {
 "frame": 6586,
 "kind": "step",
-"who": "Hedda",
+"who": "Man2",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6604,
+"frame": 6597,
 "kind": "step",
-"who": "Hedda",
+"who": "Man2",
 "style": "walk",
+"seq": 6
+},
+{
+"frame": 6520,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6528,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6537,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6545,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6554,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6562,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6571,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6579,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6588,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6596,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6605,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6613,
+"kind": "step",
+"who": "Kid1",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6534,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6542,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6549,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6557,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6564,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6572,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6580,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6587,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6595,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6603,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6610,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6618,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
 "seq": 6
 },
 {
 "frame": 6625,
 "kind": "step",
-"who": "Hedda",
-"style": "walk",
+"who": "Kid2",
+"style": "run",
 "seq": 6
 },
 {
-"frame": 6646,
+"frame": 6633,
+"kind": "step",
+"who": "Kid2",
+"style": "run",
+"seq": 6
+},
+{
+"frame": 6503,
+"kind": "laugh",
+"seq": 6
+},
+{
+"frame": 6561,
 "kind": "step",
 "who": "Hedda",
 "style": "walk",
 "seq": 6
 },
 {
-"frame": 6654,
+"frame": 6579,
+"kind": "step",
+"who": "Hedda",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6597,
+"kind": "step",
+"who": "Hedda",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6618,
+"kind": "step",
+"who": "Hedda",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6639,
+"kind": "step",
+"who": "Hedda",
+"style": "walk",
+"seq": 6
+},
+{
+"frame": 6647,
 "kind": "metal_scrape",
 "seq": 6
 },
 {
-"frame": 6667,
+"frame": 6660,
 "kind": "hammer_tiny",
 "seq": 6
 },
 {
-"frame": 6679,
+"frame": 6672,
 "kind": "hammer_tiny",
 "seq": 6
 },
 {
-"frame": 6691,
+"frame": 6684,
 "kind": "hammer_tiny",
 "seq": 6
 },
 {
-"frame": 6703,
+"frame": 6696,
 "kind": "hammer_tiny",
 "seq": 6
 },
 {
-"frame": 6733,
+"frame": 6726,
 "kind": "hammer_tiny",
 "seq": 6
 },
 {
-"frame": 6745,
+"frame": 6738,
 "kind": "hammer_tiny",
 "seq": 6
 },
 {
-"frame": 6757,
+"frame": 6750,
 "kind": "hammer_tiny",
 "seq": 6
 },
 {
-"frame": 6769,
+"frame": 6762,
 "kind": "hammer_tiny",
 "seq": 6
 },
 {
-"frame": 6580,
+"frame": 6567,
 "kind": "land_spring",
 "seq": 6
 },
 {
-"frame": 6730,
+"frame": 6723,
 "kind": "wink",
 "seq": 6
 },
 {
-"frame": 6747,
+"frame": 6740,
 "kind": "glint",
 "seq": 6
 },
 {
-"frame": 6756,
+"frame": 6749,
 "kind": "iris_out",
 "seq": 6
 },
 {
-"frame": 6808,
+"frame": 6801,
 "kind": "stamp",
 "seq": 6
 },
 {
-"frame": 6834,
+"frame": 6827,
 "kind": "scribble",
 "seq": 6
 },
 {
-"frame": 6838,
+"frame": 6831,
 "kind": "final_chord",
 "seq": 6
 },
 {
-"frame": 4453,
-"kind": "steam_hiss"
-},
-{
-"frame": 4613,
-"kind": "steam_hiss"
-},
-{
-"frame": 4792,
-"kind": "steam_hiss"
-},
-{
-"frame": 4992,
-"kind": "steam_hiss"
-},
-{
-"frame": 5155,
-"kind": "steam_hiss"
-},
-{
-"frame": 5312,
-"kind": "steam_hiss"
-},
-{
-"frame": 5468,
-"kind": "steam_hiss"
-},
-{
-"frame": 5646,
-"kind": "steam_hiss"
-},
-{
-"frame": 5807,
-"kind": "steam_hiss"
-},
-{
-"frame": 4468,
-"kind": "steam_hiss"
-},
-{
-"frame": 4636,
-"kind": "steam_hiss"
-},
-{
-"frame": 4789,
-"kind": "steam_hiss"
-},
-{
-"frame": 4970,
-"kind": "steam_hiss"
-},
-{
-"frame": 5148,
-"kind": "steam_hiss"
-},
-{
-"frame": 5307,
-"kind": "steam_hiss"
-},
-{
-"frame": 5478,
-"kind": "steam_hiss"
-},
-{
-"frame": 5590,
-"kind": "steam_hiss"
-},
-{
-"frame": 5720,
-"kind": "steam_hiss"
-},
-{
-"frame": 5849,
-"kind": "steam_hiss"
-},
-{
-"frame": 4445,
+"frame": 4457,
 "kind": "steam_hiss"
 },
 {
@@ -4610,75 +4534,147 @@
 "kind": "steam_hiss"
 },
 {
-"frame": 4791,
+"frame": 4796,
 "kind": "steam_hiss"
 },
 {
-"frame": 4938,
+"frame": 4996,
 "kind": "steam_hiss"
 },
 {
-"frame": 5070,
+"frame": 5159,
 "kind": "steam_hiss"
 },
 {
-"frame": 5201,
+"frame": 5316,
 "kind": "steam_hiss"
 },
 {
-"frame": 5398,
+"frame": 5472,
 "kind": "steam_hiss"
 },
 {
-"frame": 5541,
+"frame": 5650,
 "kind": "steam_hiss"
 },
 {
-"frame": 5671,
+"frame": 5811,
 "kind": "steam_hiss"
 },
 {
-"frame": 5785,
+"frame": 4472,
 "kind": "steam_hiss"
 },
 {
-"frame": 4467,
+"frame": 4640,
 "kind": "steam_hiss"
 },
 {
-"frame": 4635,
+"frame": 4793,
 "kind": "steam_hiss"
 },
 {
-"frame": 4756,
+"frame": 4974,
 "kind": "steam_hiss"
 },
 {
-"frame": 4882,
+"frame": 5152,
 "kind": "steam_hiss"
 },
 {
-"frame": 5040,
+"frame": 5311,
 "kind": "steam_hiss"
 },
 {
-"frame": 5154,
+"frame": 5482,
 "kind": "steam_hiss"
 },
 {
-"frame": 5270,
+"frame": 5594,
 "kind": "steam_hiss"
 },
 {
-"frame": 5463,
+"frame": 5724,
 "kind": "steam_hiss"
 },
 {
-"frame": 5600,
+"frame": 4449,
 "kind": "steam_hiss"
 },
 {
-"frame": 5734,
+"frame": 4621,
+"kind": "steam_hiss"
+},
+{
+"frame": 4795,
+"kind": "steam_hiss"
+},
+{
+"frame": 4942,
+"kind": "steam_hiss"
+},
+{
+"frame": 5074,
+"kind": "steam_hiss"
+},
+{
+"frame": 5205,
+"kind": "steam_hiss"
+},
+{
+"frame": 5402,
+"kind": "steam_hiss"
+},
+{
+"frame": 5545,
+"kind": "steam_hiss"
+},
+{
+"frame": 5675,
+"kind": "steam_hiss"
+},
+{
+"frame": 5789,
+"kind": "steam_hiss"
+},
+{
+"frame": 4471,
+"kind": "steam_hiss"
+},
+{
+"frame": 4639,
+"kind": "steam_hiss"
+},
+{
+"frame": 4760,
+"kind": "steam_hiss"
+},
+{
+"frame": 4886,
+"kind": "steam_hiss"
+},
+{
+"frame": 5044,
+"kind": "steam_hiss"
+},
+{
+"frame": 5158,
+"kind": "steam_hiss"
+},
+{
+"frame": 5274,
+"kind": "steam_hiss"
+},
+{
+"frame": 5467,
+"kind": "steam_hiss"
+},
+{
+"frame": 5604,
+"kind": "steam_hiss"
+},
+{
+"frame": 5738,
 "kind": "steam_hiss"
 },
 {
