@@ -11,9 +11,8 @@ M = C.mat
 # =========================================================================== RENDER / WORLD
 
 
-def setup_render(sc, preview=True):
-    sc.render.engine = "BLENDER_EEVEE_NEXT"
-    sc.render.fps = C.FPS
+def quality(sc, preview=True):
+    """Resolution and sampling only (the farm file switches a preview build to final quality with this)."""
     sc.render.resolution_x = 1920
     sc.render.resolution_y = 1080
     sc.render.resolution_percentage = 25 if preview else 100
@@ -32,6 +31,14 @@ def setup_render(sc, preview=True):
         ee.use_raytracing = not preview
     except Exception:
         pass
+
+
+def setup_render(sc, preview=True):
+    sc.render.engine = "BLENDER_EEVEE_NEXT"
+    sc.render.fps = C.FPS
+    sc.render.resolution_x = 1920
+    sc.render.resolution_y = 1080
+    quality(sc, preview)
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
     sc.view_settings.exposure = 0.0

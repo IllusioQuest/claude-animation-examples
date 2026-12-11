@@ -52,6 +52,20 @@ if film and film.sequence_editor and snd:
         se.sequences.remove(st)
     st = se.sequences.new_sound("soundtrack", os.path.abspath(snd), channel=2, frame_start=1)
     print("soundtrack strip", st.frame_final_start, "-", st.frame_final_end, "film ends", film.frame_end)
+# final quality in every scene, whatever mode the source was built in (a plain build is preview quality:
+# 25 % resolution, 1 sample). FILM writes a PNG sequence: a farm splits the range into parallel chunks,
+# and a movie file per chunk would not join up; the sound is muxed afterwards (README).
+import sets as S_
+for s_ in bpy.data.scenes:
+    S_.quality(s_, preview=False)
+if film:
+    film.render.image_settings.file_format = "PNG"
+    film.render.image_settings.color_mode = "RGB"
+    film.render.image_settings.compression = 15
+    film.render.filepath = "//render/film/f_"
+    film.render.use_file_extension = True
+    print("FILM", film.render.resolution_x, film.render.resolution_y, film.render.resolution_percentage, "%",
+          film.eevee.taa_render_samples, "samples ->", film.render.filepath)
 # pack images, fonts, sounds, ...; then list anything that still points outside the file
 bpy.ops.file.pack_all()
 external = []

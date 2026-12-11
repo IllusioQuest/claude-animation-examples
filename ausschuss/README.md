@@ -81,8 +81,13 @@ blender -b ausschuss.blend --python tools/pack_for_farm.py
 Das schreibt `ausschuss_farm.blend` (die Originaldatei bleibt unverändert). Auf der Farm die Szene
 `FILM` rendern, Bilder 1–6857, 24 fps.
 
-Danach entweder die Szene `FILM` rendern (Sequencer, mit Ton) oder jede `S*`-Szene einzeln
-als Bildsequenz nach `render/S*/` und anschließend zusammenschneiden. Der Look hängt am
+Die Farm-Datei hat immer finale Qualität (1920×1080, 100 %, 64 Samples), auch wenn der Build eine
+Vorschau war. `FILM` schreibt eine PNG-Sequenz nach `render/film/` (parallele Farm-Chunks ergäben sonst
+lauter einzelne Videoschnipsel); den Ton danach dazumischen:
+
+```bash
+ffmpeg -framerate 24 -i render/film/f_%04d.png -i sound/soundtrack.wav -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac -b:a 256k -shortest ausschuss.mp4
+``` Der Look hängt am
 Volumen-Nebel (Fog-Boxen pro Szene), an der Glare im Compositor und an AgX (Medium High
 Contrast).
 
