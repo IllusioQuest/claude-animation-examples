@@ -78,6 +78,10 @@ def _spring(chest, f0, f1, fps, run, rnd):
     sub = 8
     out = {}
     for f in range(f0, f1 + 1):
+        if (p[f + 1] - p[f]).length > 0.5 or (p[f] - p[f - 1]).length > 0.5:
+            d = Vector(); v = Vector()  # a cut (she jumps to another place): start the spring afresh
+            out[f] = d.copy()
+            continue
         a_w = (p[f + 1] - 2 * p[f] + p[f - 1]) * fps * fps
         R = chest[f].to_3x3().normalized()
         a = R.transposed() @ a_w

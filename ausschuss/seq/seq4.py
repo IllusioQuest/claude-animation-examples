@@ -261,7 +261,7 @@ def build(ctx, F):
         h.pose(fr, {"upper_arm_L": (35, 0, 6), "upper_arm_R": (35, 0, 6), "forearm_L": (80, 0, -25),
                     "forearm_R": (80, 0, -25)})
         fr += 6
-    e.cut(t5, V((-27.0, 8.3, 0)), -90)
+    e.cut(t5, V((-27.0, 8.3, 0)), math.degrees(A.yaw_towards(V((1, 0, 0)))))  # facing his way in
     e.pose(t5, "stand")
     e.glow(t5, 3.0, "iris")
     e.bone_loc(t5, "neck", (0, 0, 0))

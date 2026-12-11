@@ -392,7 +392,9 @@ def build(ctx, F):
     pick.z = 0
     h.pose(tb, "stand")
     h.hold_place(tb)
-    tp1 = h.walk(tb + 2, [hpos_tb, pick], speed=0.8, stride=0.4, end_pose=None)
+    # she turns towards the sheet on a few steps' time after the cut (not a 60-degree snap in two frames)
+    h.place(tb + 3, None, h.yaw_at(tb))
+    tp1 = h.walk(tb + 8, [hpos_tb, pick], speed=0.8, stride=0.4, end_pose=None)
     h.place(tp1 + 2, pick, math.degrees(A.yaw_towards(sheet_at - pick)))
     h.pose(tp1 + 6, "bend_down")
     tl_ = tp1 + 12
