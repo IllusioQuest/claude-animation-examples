@@ -224,6 +224,42 @@ def apply(ctx, actor, robot, f0, f1, run=False):
                 best = (e_, ang)
         con.pole_angle = math.radians(best[1])
         print(f"carry ik {side} pole angle {best[1]} elbow error {best[0]:.3f}")
+    # 5b. contact: move each hand's IK target until the palm lies on his real surface (measured on his meshes)
+    from mathutils.bvhtree import BVHTree
+    for it in range(3):
+        sc.frame_set(f0)
+        dg = bpy.context.evaluated_depsgraph_get()
+        tris = []
+        verts = []
+        for nm in ("Funke_body", "Funke_can", "Funke_neck"):
+            o_ = bpy.data.objects.get(nm)
+            if o_ is None:
+                continue
+            e = o_.evaluated_get(dg); me = e.to_mesh(); base = len(verts)
+            verts += [e.matrix_world @ v.co for v in me.vertices]
+            tris += [[base + i for i in p_.vertices] for p_ in me.polygons]
+            e.to_mesh_clear()
+        tree = BVHTree.FromPolygons(verts, tris)
+        cm = rig.matrix_world @ rig.pose.bones["chest"].matrix
+        moved = []
+        for side in ("L", "R"):
+            hb = rig.pose.bones[f"hand_{side}"]
+            palm = rig.matrix_world @ (hb.head.lerp(hb.tail, 0.55))
+            q, nrm, _, dist = tree.find_nearest(palm)
+            if q is None:
+                continue
+            want_gap = 0.022  # half the mitten's thickness
+            delta_w = (q - palm) * ((dist - want_gap) / max(dist, 1e-6))
+            delta_l = cm.to_3x3().inverted() @ delta_w
+            tgt = bpy.data.objects[f"Hedda_carry_{side}_tgt"]
+            fcs = [tgt.animation_data.action.fcurves.find("location", index=i) for i in range(3)]
+            for i, fcv in enumerate(fcs):
+                for kp in fcv.keyframe_points:
+                    if f0 <= kp.co.x <= f1:
+                        kp.co.y += delta_l[i]; kp.handle_left.y += delta_l[i]; kp.handle_right.y += delta_l[i]
+                fcv.update()
+            moved.append(f"{side} {dist:.3f}")
+        print("carry contact", f0, it, moved)
     # 6. Funke's own secondary motion: legs dangle behind the bounce, head and antenna bob, glances back
     glance = {}
     if run:
