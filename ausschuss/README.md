@@ -88,6 +88,17 @@ Vorschau war. `FILM` schreibt eine PNG-Sequenz nach `render/film/` (parallele Fa
 lauter einzelne Videoschnipsel); den Ton danach dazumischen:
 
 ```bash
+python tools/farm_merge.py download1.zip download2.zip --video
+```
+
+`farm_merge.py` (nur Python, kein Blender) sammelt die Bilder aus beliebig vielen Zips/Ordnern ein (Name egal,
+die Bildnummer ist die letzte Zahl im Dateinamen), prüft jede PNG auf Vollständigkeit, legt sie als
+`render/film/f_00001.png …` ab und listet fehlende Bilder als Bereiche (`From/To` für einen Nachrender-Job,
+auch in `render/film/missing.txt`). Nachgerenderte Bilder einfach mit einem weiteren Aufruf dazulegen. Erst wenn
+alle 6857 da sind, baut `--video` `ausschuss.mp4` mit Ton (`--fill-gaps` für einen Rohschnitt mit Lücken).
+Von Hand ginge es auch so:
+
+```bash
 ffmpeg -framerate 24 -i render/film/f_%04d.png -i sound/soundtrack.wav -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac -b:a 256k -shortest ausschuss.mp4
 ``` Der Look hängt am
 Volumen-Nebel (Fog-Boxen pro Szene), an der Glare im Compositor und an AgX (Medium High
